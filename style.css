@@ -1,0 +1,313 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #101014;
+    color: #eee8e8;
+    font-family: Georgia, serif;
+}
+
+/* NAVIGATION */
+
+nav {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 90px;
+    padding: 0 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 2;
+}
+
+.logo {
+    color: white;
+    text-decoration: none;
+    font-size: 25px;
+    letter-spacing: 5px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a {
+    color: #ddd;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 3px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #e7a9bb;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    background:
+        linear-gradient(
+            rgba(12, 10, 20, 0.25),
+            rgba(12, 10, 20, 0.65)
+        ),
+        url("hero.jpg") center / cover no-repeat,
+        linear-gradient(135deg, #302337, #a16b80, #171725);
+}
+
+.hero-content {
+    padding: 30px;
+    animation: fadeIn 1.5s ease;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: #d2b8c4;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(100px, 17vw, 190px);
+    font-weight: normal;
+    letter-spacing: 20px;
+}
+
+.tagline {
+    font-size: 18px;
+    font-style: italic;
+    margin: 15px 0 40px;
+    color: #eee0e5;
+}
+
+.button {
+    display: inline-block;
+    padding: 17px 35px;
+    border: 1px solid #eee;
+    color: white;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 4px;
+    transition: 0.3s;
+}
+
+.button:hover {
+    background: white;
+    color: #17121b;
+}
+
+.hero-footer {
+    position: absolute;
+    bottom: 35px;
+    left: 6%;
+    right: 6%;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #ddd;
+}
+
+/* MUSIC COLLECTION */
+
+.music-section {
+    padding: 110px 10%;
+    background: #101014;
+}
+
+.section-heading h2,
+.about-section h2 {
+    font-size: 55px;
+    font-weight: normal;
+    letter-spacing: 2px;
+}
+
+.section-description {
+    color: #888;
+    margin-top: 15px;
+}
+
+.release-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+    margin-top: 55px;
+}
+
+.release-card {
+    min-width: 0;
+}
+
+.album-art {
+    width: 100%;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: transform 0.4s ease;
+}
+
+.release-card:hover .album-art {
+    transform: translateY(-8px);
+}
+
+.album-art span {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 40px;
+    letter-spacing: 8px;
+}
+
+.art-one {
+    background:
+        linear-gradient(135deg, #b17c91, #47364e, #161622);
+}
+
+.art-two {
+    background:
+        linear-gradient(145deg, #777f8e, #393a50, #17171d);
+}
+
+.art-three {
+    background:
+        linear-gradient(135deg, #a77c62, #51404a, #19171e);
+}
+
+.release-type {
+    color: #a88c9a;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 25px;
+}
+
+.release-card h3 {
+    font-size: 24px;
+    font-weight: normal;
+    margin: 12px 0 20px;
+}
+
+.listen-link {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 2px;
+    border-bottom: 1px solid #555;
+    padding-bottom: 5px;
+    transition: 0.3s;
+}
+
+.listen-link:hover {
+    color: white;
+    border-color: white;
+}
+
+/* ABOUT */
+
+.about-section {
+    padding: 110px 10%;
+    background: #19171d;
+}
+
+.about-section h2 {
+    margin-bottom: 25px;
+}
+
+.about-section > p:last-child {
+    color: #aaa;
+    line-height: 2;
+    max-width: 500px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 30px 6%;
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #333;
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* ANIMATION */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    nav {
+        padding: 0 5%;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-links a {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .hero h1 {
+        letter-spacing: 10px;
+    }
+
+    .tagline {
+        font-size: 14px;
+    }
+
+    .hero-footer {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .music-section,
+    .about-section {
+        padding: 75px 8%;
+    }
+
+    .section-heading h2,
+    .about-section h2 {
+        font-size: 38px;
+    }
+
+    .release-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+
+    .release-card {
+        max-width: 400px;
+    }
+
+    footer {
+        font-size: 8px;
+    }
+}
