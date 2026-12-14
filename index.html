@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0b10">
     <title>CHI. — Official Website</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -11,18 +12,18 @@
 <body>
 
     <nav>
-        <a href="#home" class="logo">C H I .</a>
+        <a href="#home" class="logo">CHI.</a>
 
-        <div class="nav-links">
-            <a href="#home">HOME</a>
-            <a href="#music">MUSIC</a>
-            <a href="#about">ABOUT</a>
-        </div>
+        <ul class="nav-links">
+            <li><a href="#home">HOME</a></li>
+            <li><a href="#music">MUSIC</a></li>
+            <li><a href="#about">ABOUT</a></li>
+        </ul>
     </nav>
 
     <section class="hero" id="home">
         <div class="hero-content">
-            <p class="eyebrow">INDEPENDENT ARTIST</p>
+            <p class="eyebrow">AN INDEPENDENT MUSIC PROJECT</p>
             <h1>CHI.</h1>
             <p class="tagline">
                 Music, memories, and everything in between.
@@ -31,73 +32,66 @@
         </div>
 
         <div class="hero-footer">
-            <span>INDEPENDENT MUSIC</span>
-            <span>CHRISTCHURCH, NZ</span>
+            A LITTLE PIECE OF THE WORLD
         </div>
     </section>
-
-    <!-- MUSIC COLLECTION -->
 
     <section class="music-section" id="music">
 
         <div class="section-heading">
-            <p class="eyebrow">THE SOUND</p>
-            <h2>Discography.</h2>
-            <p class="section-description">
-                Songs, stories and memories.
-            </p>
+            <h2>Music</h2>
+            <p>Sounds from somewhere between dreams and memories.</p>
         </div>
 
         <div class="release-grid">
 
-            <article class="release-card">
-                <div class="album-art art-one">
-                    <span>CHI.</span>
+            <div class="release-card">
+
+                <div class="album-art">
+                    <img
+                        src="images/Obsessed to be someone you love.jpg"
+                        alt="Obsessed to be someone you love cover artwork"
+                    >
                 </div>
 
-                <p class="release-type">SINGLE · COMING SOON</p>
-                <h3>First Release</h3>
-                <a href="#" class="listen-link">LISTEN SOON ↗</a>
-            </article>
+                <p class="release-type">ORIGINAL RECORDING</p>
 
-            <article class="release-card">
-                <div class="album-art art-two">
-                    <span>02</span>
+                <h3>Obsessed to be someone you love</h3>
+
+                <p class="track-description">
+                    A little something from CHI.
+                </p>
+
+                <div class="track-player">
+                    <p class="player-label">LISTEN NOW</p>
+
+                    <audio controls preload="metadata">
+                       <source
+                            src="music/Obsessed%20to%20be%20someone%20you%20love.mp3"
+                            type="audio/mpeg"
+>
+                        >
+                        Your browser does not support audio playback.
+                    </audio>
                 </div>
 
-                <p class="release-type">SINGLE · COMING SOON</p>
-                <h3>Untitled</h3>
-                <a href="#" class="listen-link">LISTEN SOON ↗</a>
-            </article>
-
-            <article class="release-card">
-                <div class="album-art art-three">
-                    <span>03</span>
-                </div>
-
-                <p class="release-type">PROJECT · COMING SOON</p>
-                <h3>Untitled</h3>
-                <a href="#" class="listen-link">LISTEN SOON ↗</a>
-            </article>
+            </div>
 
         </div>
 
     </section>
 
-    <!-- ABOUT -->
-
     <section class="about-section" id="about">
-        <p class="eyebrow">A LITTLE ABOUT ME</p>
-        <h2>Behind the music.</h2>
+        <h2>About</h2>
+
         <p>
-            A collection of feelings, memories,
-            and melodies. More to come.
+            CHI. is a place for songs, memories, feelings,
+            and everything that is sometimes difficult to put into words.
         </p>
     </section>
 
     <footer>
-        <span>CHI. © 2026</span>
-        <span>MADE WITH LOVE.</span>
+        <p>CHI. © 2026 — MADE WITH FEELING.</p>
     </footer>
 
 </body>
