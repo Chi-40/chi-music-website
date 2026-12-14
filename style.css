@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 /* CHI. — dreamy, nostalgic, mysterious */
 
@@ -400,3 +401,407 @@ footer {
     height: 40px;
     accent-color: #c9a4bd;
 }
+=======
+
+/* CHI. — dreamy, nostalgic, mysterious */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0b0b10;
+    color: #e9e4e8;
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.7;
+}
+
+/* NAVIGATION */
+
+nav {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 28px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+}
+
+.logo {
+    color: #f0e8ed;
+    text-decoration: none;
+    font-size: 21px;
+    letter-spacing: 8px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #c9bec8;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #e9a9c9;
+}
+
+/* HOMEPAGE */
+
+.hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 24px 90px;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(8, 8, 14, 0.35),
+            rgba(8, 8, 14, 0.45) 45%,
+            #0b0b10 100%
+        ),
+        linear-gradient(120deg, #292039, #11121c 55%, #241923);
+    background-image:
+        linear-gradient(
+            180deg,
+            rgba(8, 8, 14, 0.35),
+            rgba(8, 8, 14, 0.45) 45%,
+            #0b0b10 100%
+        ),
+        url("hero.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+/* Soft atmospheric glow */
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(159, 107, 160, 0.17),
+        transparent 65%
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    animation: fadeIn 1.8s ease both;
+}
+
+.eyebrow {
+    color: #d3a6c5;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    color: #f4edf1;
+    font-size: clamp(75px, 14vw, 150px);
+    font-weight: normal;
+    letter-spacing: 15px;
+    line-height: 1.1;
+    text-shadow: 0 0 50px rgba(221, 165, 211, 0.18);
+}
+
+.tagline {
+    color: #c9bbc9;
+    font-size: clamp(14px, 2vw, 18px);
+    font-style: italic;
+    letter-spacing: 1px;
+    margin-top: 22px;
+}
+
+.button {
+    display: inline-block;
+    margin-top: 42px;
+    padding: 13px 30px;
+    border: 1px solid rgba(225, 190, 216, 0.55);
+    color: #f1e6ef;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    transition: all 0.35s ease;
+}
+
+.button:hover {
+    background: rgba(218, 165, 204, 0.15);
+    border-color: #e9b6d5;
+    transform: translateY(-3px);
+}
+
+.hero-footer {
+    position: absolute;
+    bottom: 35px;
+    left: 0;
+    width: 100%;
+    color: rgba(225, 210, 224, 0.55);
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+/* SHARED SECTION STYLING */
+
+.music-section,
+.about-section {
+    padding: 110px 9%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading h2,
+.about-section h2 {
+    color: #eee3eb;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: normal;
+    letter-spacing: 2px;
+}
+
+.section-heading p {
+    color: #9d8d9e;
+    font-size: 14px;
+    font-style: italic;
+    margin-top: 10px;
+}
+
+/* MUSIC */
+
+.music-section {
+    background: #0b0b10;
+}
+
+.release-grid {
+    max-width: 1050px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.release-card {
+    text-align: center;
+    transition: transform 0.35s ease;
+}
+
+.release-card:hover {
+    transform: translateY(-7px);
+}
+
+.album-art {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    margin-bottom: 22px;
+    overflow: hidden;
+    position: relative;
+    background-size: cover;
+    background-position: center;
+}
+
+.art-one {
+    background:
+        radial-gradient(circle at 65% 35%, #b78ca9 0%, transparent 25%),
+        linear-gradient(145deg, #51405d, #171722 70%);
+}
+
+.art-two {
+    background:
+        radial-gradient(circle at 35% 65%, #b77b82 0%, transparent 30%),
+        linear-gradient(145deg, #3c293b, #17151f 75%);
+}
+
+.art-three {
+    background:
+        radial-gradient(circle at 50% 40%, #8883a8 0%, transparent 28%),
+        linear-gradient(145deg, #30344b, #11121a 75%);
+}
+
+.release-type {
+    color: #b99bb4;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.release-card h3 {
+    color: #e9dfe7;
+    font-size: 21px;
+    font-weight: normal;
+    margin: 7px 0 13px;
+}
+
+.listen-link {
+    color: #c9a4bd;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(201, 164, 189, 0.4);
+    padding-bottom: 4px;
+    transition: color 0.3s ease;
+}
+
+.listen-link:hover {
+    color: #fff;
+}
+
+/* ABOUT */
+
+.about-section {
+    text-align: center;
+    background:
+        linear-gradient(rgba(22, 18, 29, 0.9), rgba(11, 11, 16, 1));
+}
+
+.about-section h2 {
+    margin-bottom: 25px;
+}
+
+.about-section p {
+    max-width: 620px;
+    margin: 0 auto;
+    color: #b9acba;
+    font-size: 16px;
+    line-height: 2;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 35px 20px;
+    text-align: center;
+    background: #08080c;
+    color: #756b78;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* SUBTLE ANIMATION */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    nav {
+        padding: 22px 6%;
+    }
+
+    .logo {
+        font-size: 17px;
+        letter-spacing: 5px;
+    }
+
+    .nav-links {
+        gap: 16px;
+    }
+
+    .nav-links a {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .hero h1 {
+        letter-spacing: 8px;
+    }
+
+    .music-section,
+    .about-section {
+        padding: 80px 7%;
+    }
+
+    .release-grid {
+        grid-template-columns: 1fr;
+        max-width: 380px;
+        gap: 45px;
+    }
+
+    .about-section p {
+        font-size: 14px;
+    }
+}
+
+
+/* CHI. MUSIC PLAYER */
+
+.album-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.track-description {
+    color: #9d8d9e;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.track-player {
+    margin-top: 25px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(225, 190, 216, 0.15);
+    border-radius: 4px;
+}
+
+.player-label {
+    color: #c9a4bd;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.track-player audio {
+    width: 100%;
+    height: 40px;
+    accent-color: #c9a4bd;
+}
+>>>>>>> 3fefceab836005d17f40dfc0ec6937c0b8baaa76
