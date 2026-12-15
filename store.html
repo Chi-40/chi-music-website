@@ -6,15 +6,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>The Music Room — Chi.</title>
+
   <meta
     name="description"
-    content="A collection of sounds and memories by Chi. Listen and download music."
+    content="Listen to music by Chi. A collection of sounds and memories."
   >
 
   <style>
-    /* ------------------------------
-       FOUNDATION
-    ------------------------------ */
+    /* FOUNDATION */
 
     * {
       box-sizing: border-box;
@@ -23,12 +22,9 @@
     :root {
       --background: #171914;
       --surface: #202219;
-      --surface-light: #27291f;
-
       --text: #f0ebdd;
       --muted: #aaa99b;
       --subtle: #77796d;
-
       --accent: #b5a982;
       --border: rgba(240, 235, 221, 0.12);
 
@@ -52,7 +48,8 @@
       color: inherit;
     }
 
-    a:focus-visible {
+    a:focus-visible,
+    audio:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 5px;
     }
@@ -63,9 +60,7 @@
     }
 
 
-    /* ------------------------------
-       PAGE
-    ------------------------------ */
+    /* PAGE */
 
     .store-page {
       min-height: 100vh;
@@ -81,9 +76,7 @@
     }
 
 
-    /* ------------------------------
-       NAVIGATION
-    ------------------------------ */
+    /* NAVIGATION */
 
     .store-nav {
       position: sticky;
@@ -118,7 +111,6 @@
 
     .store-links {
       display: flex;
-      align-items: center;
       gap: 30px;
     }
 
@@ -134,13 +126,11 @@
     }
 
 
-    /* ------------------------------
-       INTRODUCTION
-    ------------------------------ */
+    /* INTRODUCTION */
 
     .store-intro {
       max-width: 800px;
-      margin: 0 auto;
+      margin: auto;
       padding: 110px 24px 85px;
       text-align: center;
     }
@@ -156,7 +146,6 @@
 
     .store-intro h1 {
       margin: 24px 0 18px;
-
       font-size: clamp(52px, 8vw, 88px);
       font-weight: normal;
       letter-spacing: -3px;
@@ -176,17 +165,14 @@
       height: 1px;
       margin: 35px auto 0;
       background: var(--accent);
-      opacity: 0.7;
     }
 
 
-    /* ------------------------------
-       RELEASE SECTION
-    ------------------------------ */
+    /* RELEASE */
 
     .release-section {
       max-width: 1000px;
-      margin: 0 auto;
+      margin: auto;
       padding: 0 28px 120px;
     }
 
@@ -203,27 +189,18 @@
     }
 
 
-    /* ------------------------------
-       ARTWORK
-    ------------------------------ */
-
-    .artwork-wrap {
-      position: relative;
-    }
+    /* ARTWORK */
 
     .artwork-wrap img {
       display: block;
       width: 100%;
       aspect-ratio: 1 / 1;
       object-fit: cover;
-
       box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
     }
 
 
-    /* ------------------------------
-       RELEASE INFORMATION
-    ------------------------------ */
+    /* RELEASE INFORMATION */
 
     .release-info {
       padding: 15px 12px 15px 0;
@@ -238,7 +215,6 @@
 
     .release-info h2 {
       margin: 25px 0 20px;
-
       font-size: clamp(32px, 4vw, 46px);
       font-weight: normal;
       line-height: 1.16;
@@ -253,7 +229,6 @@
     }
 
     .release-divider {
-      width: 100%;
       height: 1px;
       margin: 32px 0 22px;
       background: var(--border);
@@ -272,12 +247,41 @@
     }
 
 
-    /* ------------------------------
-       DOWNLOAD
-    ------------------------------ */
+    /* AUDIO PLAYER */
+
+    .player-heading {
+      margin-top: 32px;
+      margin-bottom: 12px;
+
+      color: var(--accent);
+      font-family: var(--sans);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .audio-player {
+      display: block;
+      width: 100%;
+      height: 48px;
+
+      border-radius: 3px;
+      accent-color: var(--accent);
+    }
+
+    .player-caption {
+      margin: 9px 0 0;
+      color: var(--subtle);
+      font-family: var(--sans);
+      font-size: 10px;
+      line-height: 1.7;
+    }
+
+
+    /* DOWNLOAD */
 
     .price-label {
-      margin-top: 30px;
+      margin-top: 28px;
       color: var(--accent);
       font-size: 13px;
       font-style: italic;
@@ -290,7 +294,7 @@
       gap: 14px;
 
       width: 100%;
-      margin-top: 17px;
+      margin-top: 15px;
       padding: 19px 20px;
 
       border: 1px solid var(--accent);
@@ -303,10 +307,7 @@
       text-decoration: none;
       text-transform: uppercase;
 
-      transition:
-        background 0.25s ease,
-        color 0.25s ease,
-        border-color 0.25s ease;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
     .download-button:hover {
@@ -316,11 +317,6 @@
 
     .download-arrow {
       font-size: 16px;
-      transition: transform 0.25s ease;
-    }
-
-    .download-button:hover .download-arrow {
-      transform: translateY(3px);
     }
 
     .support-note {
@@ -333,13 +329,10 @@
     }
 
 
-    /* ------------------------------
-       FOOTER
-    ------------------------------ */
+    /* FOOTER */
 
     .store-footer {
       padding: 38px 20px;
-
       border-top: 1px solid var(--border);
 
       color: var(--subtle);
@@ -353,7 +346,6 @@
     .store-footer a {
       color: var(--text);
       text-decoration: none;
-      transition: color 0.25s ease;
     }
 
     .store-footer a:hover {
@@ -361,9 +353,7 @@
     }
 
 
-    /* ------------------------------
-       RESPONSIVE
-    ------------------------------ */
+    /* MOBILE */
 
     @media (max-width: 700px) {
       .store-nav {
@@ -394,10 +384,6 @@
 
       .release-info {
         padding: 10px 5px 12px;
-      }
-
-      .release-info h2 {
-        max-width: 450px;
       }
 
       .release-description {
@@ -438,6 +424,7 @@
 
 
 <body>
+
   <div class="store-page">
 
     <!-- NAVIGATION -->
@@ -450,7 +437,12 @@
 
       <div class="store-links">
         <a href="index.html">Home</a>
-        <a href="store.html" class="active" aria-current="page">
+
+        <a
+          href="store.html"
+          class="active"
+          aria-current="page"
+        >
           Music
         </a>
       </div>
@@ -469,7 +461,7 @@
       <h1>The Music Room</h1>
 
       <p>
-        Something to take with you.
+        Somewhere to stay for a while.
       </p>
 
       <div class="intro-line"></div>
@@ -477,11 +469,13 @@
     </header>
 
 
-    <!-- RELEASE -->
+    <!-- MUSIC LIBRARY -->
 
     <main class="release-section">
 
       <article class="release-card">
+
+        <!-- COVER ART -->
 
         <div class="artwork-wrap">
 
@@ -493,6 +487,8 @@
 
         </div>
 
+
+        <!-- SONG DETAILS -->
 
         <div class="release-info">
 
@@ -521,6 +517,31 @@
             <span>Chi.</span>
             <span>Single · Digital</span>
           </div>
+
+
+          <!-- LISTEN -->
+
+          <div class="player-heading">
+            Listen to the song
+          </div>
+
+          <audio
+            class="audio-player"
+            controls
+            preload="metadata"
+            aria-label="Listen to Obsessed to be someone you love"
+          >
+            <source
+              src="music/Obsessed%20to%20be%20someone%20you%20love.mp3"
+              type="audio/mpeg"
+            >
+
+            Your browser does not support audio playback.
+          </audio>
+
+          <p class="player-caption">
+            Take your time. There's no rush.
+          </p>
 
 
           <!-- DOWNLOAD -->
@@ -563,5 +584,6 @@
     </footer>
 
   </div>
+
 </body>
 </html>
