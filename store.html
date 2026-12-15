@@ -1,589 +1,1215 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>The Music Room — Chi.</title>
-
-  <meta
-    name="description"
-    content="Listen to music by Chi. A collection of sounds and memories."
-  >
+  <meta name="theme-color" content="#eee5d5">
+  <title>The Listening Room — Chi.</title>
+  <meta name="description" content="A little collection of sounds and memories by Chi.">
 
   <style>
-    /* FOUNDATION */
+    /* -------------------------------------------------------
+       CHI. — THE LISTENING ROOM
+       A quiet, letter-inspired record listening experience.
+    ------------------------------------------------------- */
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     :root {
-      --background: #171914;
-      --surface: #202219;
-      --text: #f0ebdd;
-      --muted: #aaa99b;
-      --subtle: #77796d;
-      --accent: #b5a982;
-      --border: rgba(240, 235, 221, 0.12);
-
+      --paper: #eee5d5;
+      --paper-light: #f7f1e7;
+      --paper-shadow: #ded1bc;
+      --ink: #49382b;
+      --muted: #8c7965;
+      --faint: #ad9b85;
+      --line: rgba(73, 56, 43, 0.18);
+      --gold: #aa8960;
+      --deck: #242321;
+      --deck-edge: #111110;
+      --deck-highlight: #45423e;
       --serif: Georgia, "Times New Roman", serif;
-      --sans: Arial, sans-serif;
+      --sans: Arial, Helvetica, sans-serif;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
-      background: var(--background);
-      color: var(--text);
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 50% 12%, rgba(255,255,255,.62), transparent 58%),
+        var(--paper);
       font-family: var(--serif);
       -webkit-font-smoothing: antialiased;
     }
 
-    a {
-      color: inherit;
+    button, input { font: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
     }
 
-    a:focus-visible,
-    audio:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 5px;
-    }
+    ::selection { color: var(--paper-light); background: var(--ink); }
 
-    ::selection {
-      background: var(--accent);
-      color: var(--background);
-    }
-
-
-    /* PAGE */
-
-    .store-page {
-      min-height: 100vh;
-      overflow: hidden;
-
-      background:
-        radial-gradient(
-          ellipse at 50% 20%,
-          rgba(181, 169, 130, 0.07),
-          transparent 55%
-        ),
-        var(--background);
-    }
-
+    .page { min-height: 100vh; overflow: hidden; }
 
     /* NAVIGATION */
-
-    .store-nav {
+    .nav {
       position: sticky;
       top: 0;
-      z-index: 100;
-
-      width: 100%;
-      padding: 22px max(28px, calc((100% - 1100px) / 2));
-
+      z-index: 20;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      padding: 21px max(28px, calc((100% - 1160px) / 2));
+      border-bottom: 1px solid var(--line);
+      background: rgba(238, 229, 213, .88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
 
-      background: rgba(23, 25, 20, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+    .logo {
+      color: var(--ink);
+      font-size: 27px;
+      letter-spacing: .5px;
+      text-decoration: none;
+    }
 
-      border-bottom: 1px solid var(--border);
-
-      font-family: var(--sans);
-      font-size: 10px;
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      font: 10px var(--sans);
       letter-spacing: 2px;
       text-transform: uppercase;
     }
 
-    .store-logo {
-      font-family: var(--serif);
-      font-size: 25px;
-      letter-spacing: 1px;
-      text-decoration: none;
-    }
-
-    .store-links {
-      display: flex;
-      gap: 30px;
-    }
-
-    .store-links a {
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.25s ease;
-    }
-
-    .store-links a:hover,
-    .store-links a.active {
-      color: var(--accent);
-    }
-
+    .nav-links a { color: var(--muted); text-decoration: none; transition: color .2s ease; }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); }
 
     /* INTRODUCTION */
-
-    .store-intro {
-      max-width: 800px;
-      margin: auto;
-      padding: 110px 24px 85px;
+    .intro {
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 76px 24px 36px;
       text-align: center;
     }
 
     .eyebrow {
-      color: var(--accent);
-      font-family: var(--sans);
-      font-size: 10px;
-      letter-spacing: 4px;
-      line-height: 1.8;
+      color: var(--gold);
+      font: 10px/1.8 var(--sans);
+      letter-spacing: 3.5px;
       text-transform: uppercase;
     }
 
-    .store-intro h1 {
-      margin: 24px 0 18px;
-      font-size: clamp(52px, 8vw, 88px);
+    .intro h1 {
+      margin: 17px 0 10px;
+      font-size: clamp(43px, 7vw, 70px);
       font-weight: normal;
-      letter-spacing: -3px;
-      line-height: 1.05;
+      letter-spacing: -2.5px;
+      line-height: 1.08;
     }
 
-    .store-intro p {
+    .intro p {
       margin: 0;
       color: var(--muted);
-      font-size: 16px;
+      font-size: 15px;
       font-style: italic;
       line-height: 1.8;
     }
 
-    .intro-line {
-      width: 35px;
-      height: 1px;
-      margin: 35px auto 0;
-      background: var(--accent);
+    .intro-rule { width: 34px; height: 1px; margin: 25px auto 0; background: var(--gold); }
+
+    /* LISTENING DESK */
+    .listening-room {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 24px 0 88px;
     }
 
-
-    /* RELEASE */
-
-    .release-section {
-      max-width: 1000px;
-      margin: auto;
-      padding: 0 28px 120px;
-    }
-
-    .release-card {
-      display: grid;
-      grid-template-columns: 1fr 0.9fr;
-      align-items: center;
-      gap: 65px;
-
-      padding: 32px;
-
-      background: rgba(255, 255, 255, 0.018);
-      border: 1px solid var(--border);
-    }
-
-
-    /* ARTWORK */
-
-    .artwork-wrap img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
-    }
-
-
-    /* RELEASE INFORMATION */
-
-    .release-info {
-      padding: 15px 12px 15px 0;
-    }
-
-    .release-number {
-      color: var(--accent);
-      font-family: var(--sans);
-      font-size: 10px;
-      letter-spacing: 3px;
-    }
-
-    .release-info h2 {
-      margin: 25px 0 20px;
-      font-size: clamp(32px, 4vw, 46px);
-      font-weight: normal;
-      line-height: 1.16;
-      letter-spacing: -1px;
-    }
-
-    .release-description {
-      max-width: 340px;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 2;
-    }
-
-    .release-divider {
-      height: 1px;
-      margin: 32px 0 22px;
-      background: var(--border);
-    }
-
-    .release-meta {
+    .desk-label {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      gap: 15px;
-
-      color: var(--subtle);
-      font-family: var(--sans);
-      font-size: 10px;
+      margin: 0 2px 17px;
+      color: var(--muted);
+      font: 9px var(--sans);
       letter-spacing: 2px;
       text-transform: uppercase;
     }
 
+    .desk {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 190px;
+      align-items: center;
+      gap: clamp(25px, 5vw, 62px);
+      padding: clamp(22px, 4vw, 48px);
+      border: 1px solid rgba(73, 56, 43, .13);
+      background: rgba(255,255,255,.23);
+      box-shadow: 0 22px 65px rgba(74, 55, 35, .07), inset 0 1px rgba(255,255,255,.55);
+    }
 
-    /* AUDIO PLAYER */
+    /* TURNTABLE BODY */
+    .turntable-wrap { width: 100%; max-width: 690px; margin: 0 auto; }
 
-    .player-heading {
-      margin-top: 32px;
-      margin-bottom: 12px;
+    .turntable {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1.43 / 1;
+      overflow: hidden;
+      border: 1px solid #090909;
+      border-radius: clamp(19px, 3.5vw, 34px);
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.09), transparent 28%),
+        linear-gradient(135deg, #34322f, #1c1b19 58%, #292724);
+      box-shadow:
+        0 28px 45px rgba(35, 27, 20, .24),
+        0 5px 9px rgba(0,0,0,.18),
+        inset 0 1px rgba(255,255,255,.14),
+        inset 0 -3px 8px rgba(0,0,0,.55);
+    }
 
-      color: var(--accent);
-      font-family: var(--sans);
-      font-size: 10px;
-      letter-spacing: 2px;
+    .turntable::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(255,255,255,.055);
+      border-radius: clamp(14px, 2.8vw, 27px);
+      pointer-events: none;
+    }
+
+    /* PICTURE DISC + CIRCULAR PROGRESS */
+    .platter-area {
+      position: absolute;
+      top: 50%;
+      left: 42%;
+      width: min(66%, min(62vh, 480px));
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      display: grid;
+      place-items: center;
+    }
+
+    .platter-rim {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #55524d, #111110 48%, #3b3935);
+      box-shadow: 0 5px 12px rgba(0,0,0,.65), inset 0 1px 2px rgba(255,255,255,.2);
+    }
+
+    .platter-inner {
+      position: absolute;
+      inset: 2.1%;
+      border-radius: 50%;
+      background: radial-gradient(circle, #343330 0 58%, #171716 59% 100%);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.1);
+    }
+
+    .record-disc {
+      position: absolute;
+      inset: 4.3%;
+      overflow: hidden;
+      border-radius: 50%;
+      background: #343330;
+      box-shadow: 0 2px 7px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.24);
+      transform: rotate(0deg);
+      will-change: transform;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .35s ease, visibility .35s ease;
+    }
+
+    .record-disc.loaded { opacity: 1; visibility: visible; }
+
+    .record-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Subtle grooves sit above the picture disc, not overtake it. */
+    .record-grooves {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      background: repeating-radial-gradient(
+        circle at center,
+        transparent 0 5px,
+        rgba(255,255,255,.075) 5.5px 6px,
+        transparent 6.5px 10px
+      );
+      mix-blend-mode: screen;
+      opacity: .35;
+    }
+
+    .record-shine {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      background: linear-gradient(132deg, rgba(255,255,255,.2), transparent 28% 68%, rgba(0,0,0,.12));
+    }
+
+    .spindle {
+      position: absolute;
+      z-index: 3;
+      top: 50%;
+      left: 50%;
+      width: 2.2%;
+      min-width: 7px;
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #eee9df, #88847c 48%, #292826 75%);
+      box-shadow: 0 1px 3px #000;
+      pointer-events: none;
+    }
+
+    .progress-ring {
+      position: absolute;
+      z-index: 5;
+      inset: -1.2%;
+      opacity: 0;
+      transition: opacity .35s ease;
+      width: 102.4%;
+      height: 102.4%;
+      overflow: visible;
+      transform: rotate(-90deg);
+      pointer-events: auto;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    .progress-ring.loaded { opacity: 1; }
+
+    .progress-hit-area {
+      fill: none;
+      stroke: transparent;
+      stroke-width: 11;
+      pointer-events: stroke;
+      cursor: pointer;
+    }
+
+    .progress-track, .progress-value {
+      fill: none;
+      stroke-width: 1.8;
+    }
+    .progress-track {
+      stroke: rgba(255,255,255,.17);
+      pointer-events: stroke;
+    }
+    .progress-value {
+      stroke: #e6d6b9;
+      stroke-linecap: round;
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      pointer-events: stroke;
+      filter: drop-shadow(0 0 2px rgba(255,239,211,1)) drop-shadow(0 0 7px rgba(230,198,145,.9)) drop-shadow(0 0 15px rgba(230,198,145,.65));
+      transition: stroke-dashoffset .12s linear;
+    }
+
+    /* TONEARM */
+    .tonearm-base {
+      position: absolute;
+      z-index: 7;
+      top: 10%;
+      right: 8.8%;
+      width: 13%;
+      aspect-ratio: 1;
+      border: 5px solid #161615;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #66635e, #282725 58%, #111);
+      box-shadow: 0 2px 5px rgba(0,0,0,.65), inset 0 1px rgba(255,255,255,.18);
+    }
+
+    .tonearm-base::after {
+      content: "";
+      position: absolute;
+      inset: 28%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #88847c, #292825);
+      box-shadow: inset 0 1px 2px rgba(255,255,255,.25);
+    }
+
+    .tonearm {
+      position: absolute;
+      z-index: 6;
+      top: 17%;
+      right: 14.2%;
+      width: 3px;
+      height: 47%;
+      border-radius: 5px;
+      background: linear-gradient(90deg, #77736b, #d0cbc0 48%, #59564f);
+      box-shadow: 1px 1px 3px rgba(0,0,0,.75);
+      transform-origin: 50% 8%;
+      transform: rotate(-2deg);
+      transition: transform .65s cubic-bezier(.2,.75,.25,1);
+    }
+
+    .tonearm.playing { transform: rotate(13deg); }
+
+    .tonearm::before {
+      content: "";
+      position: absolute;
+      top: -2px;
+      left: -5px;
+      width: 13px;
+      height: 15px;
+      border-radius: 5px;
+      background: linear-gradient(90deg, #77736b, #c9c4b9, #56534d);
+    }
+
+    .tonearm::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: -5px;
+      width: 13px;
+      height: 17px;
+      border-radius: 2px 2px 5px 5px;
+      background: linear-gradient(90deg, #77736b, #d2cabe, #55524c);
+    }
+
+    /* BUILT-IN CONTROLS */
+    .deck-button {
+      position: absolute;
+      z-index: 9;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 50%;
+      color: #e8e2d7;
+      background: radial-gradient(circle at 35% 28%, #66625c, #302f2c 64%, #171716);
+      box-shadow: 0 3px 6px rgba(0,0,0,.55), inset 0 1px 1px rgba(255,255,255,.2);
+      cursor: pointer;
+      transition: transform .2s ease, filter .2s ease, box-shadow .2s ease;
+    }
+
+    .deck-button:hover,
+    .deck-button:focus-visible {
+      transform: scale(1.07);
+      filter: brightness(1.28);
+      box-shadow: 0 0 7px rgba(230,198,145,.42), 0 0 17px rgba(230,198,145,.28), 0 3px 6px rgba(0,0,0,.55), inset 0 1px 1px rgba(255,255,255,.2);
+    }
+
+    .deck-button:active { transform: scale(.96); }
+
+    .main-play[aria-pressed="true"] {
+      box-shadow: 0 0 8px rgba(230,198,145,.58), 0 0 21px rgba(230,198,145,.38), 0 3px 6px rgba(0,0,0,.55), inset 0 1px 1px rgba(255,255,255,.2);
+    }
+
+    .deck-button:disabled { opacity: .35; cursor: not-allowed; filter: none; box-shadow: 0 3px 6px rgba(0,0,0,.4); }
+
+    .main-play {
+      left: 4.2%;
+      bottom: 6%;
+      width: clamp(35px, 6.2%, 54px);
+      aspect-ratio: 1;
+      font: 17px var(--sans);
+    }
+
+    .skip-controls {
+      position: absolute;
+      z-index: 9;
+      right: 7.1%;
+      bottom: 7.2%;
+      display: flex;
+      gap: clamp(8px, 1.5vw, 17px);
+    }
+
+    .skip-button { width: clamp(25px, 4.2%, 36px); aspect-ratio: 1; font: 11px var(--sans); }
+    .skip-button:disabled { opacity: .32; cursor: not-allowed; transform: none; }
+
+    .power-light {
+      position: absolute;
+      top: 7.2%;
+      right: 27%;
+      width: 9px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #77736a;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,.7);
+      transition: background .2s ease, box-shadow .2s ease;
+    }
+    .power-light.on { background: #e5d2a7; box-shadow: 0 0 9px rgba(229,210,167,.8), 0 0 2px #fff; }
+
+    .speed-label {
+      position: absolute;
+      right: 3.2%;
+      top: 44%;
+      color: rgba(240,235,225,.42);
+      font: 7px var(--sans);
+      letter-spacing: 1.4px;
+      writing-mode: vertical-rl;
       text-transform: uppercase;
     }
 
-    .audio-player {
+    /* VOLUME KNOB */
+    .volume-control {
+      position: absolute;
+      z-index: 10;
+      top: 6%;
+      right: 22%;
+      width: clamp(29px, 5.2%, 43px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #77736b, #363430 65%, #171716);
+      box-shadow: 0 2px 5px rgba(0,0,0,.6), inset 0 1px rgba(255,255,255,.2);
+      cursor: ns-resize;
+      touch-action: none;
+    }
+    .volume-control:hover,
+    .volume-control:focus-visible {
+      box-shadow: 0 0 7px rgba(230,198,145,.4), 0 0 15px rgba(230,198,145,.25), 0 2px 5px rgba(0,0,0,.6), inset 0 1px rgba(255,255,255,.2);
+    }
+
+    .volume-control::before {
+      content: "";
+      position: absolute;
+      top: 15%;
+      left: 49%;
+      width: 2px;
+      height: 25%;
+      border-radius: 2px;
+      background: #eee6d8;
+      transform-origin: 50% 140%;
+      transform: rotate(var(--volume-angle, 35deg));
+    }
+    .volume-control::after {
+      content: "VOL";
+      position: absolute;
+      top: calc(100% + 7px);
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(240,235,225,.42);
+      font: 7px var(--sans);
+      letter-spacing: 1px;
+    }
+
+    .turntable-hint {
+      margin: 13px 0 0;
+      color: var(--faint);
+      font: 9px var(--sans);
+      letter-spacing: 1.1px;
+      text-align: center;
+    }
+
+    /* RECORD SLEEVE / COLLECTION */
+    .collection {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .collection-title {
+      align-self: stretch;
+      margin: 0 0 2px;
+      color: var(--muted);
+      font: 9px var(--sans);
+      letter-spacing: 2px;
+      text-align: left;
+      text-transform: uppercase;
+    }
+
+    .sleeve-button {
+      width: 100%;
+      max-width: 170px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      text-align: left;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform .22s ease, opacity .22s ease;
+    }
+    .sleeve-button:hover { transform: translateY(-5px) rotate(-1deg); }
+    .sleeve-button:active { cursor: grabbing; }
+    .sleeve-button.dragging { opacity: .35; }
+    .vinyl-drag-preview {
+      position: fixed;
+      z-index: 1000;
+      width: min(34vw, 190px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      overflow: hidden;
+      pointer-events: none;
+      transform: translate(-50%, -50%) rotate(-8deg) scale(1.04);
+      box-shadow: 0 22px 38px rgba(0,0,0,.35), 0 5px 12px rgba(0,0,0,.2);
+      transition: transform .12s ease-out;
+      will-change: left, top, transform;
+    }
+    .vinyl-drag-preview img {
       display: block;
       width: 100%;
-      height: 48px;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+    .vinyl-drag-preview.over-turntable {
+      transform: translate(-50%, -50%) rotate(0deg) scale(.92);
+      box-shadow: 0 8px 18px rgba(0,0,0,.3), 0 0 0 2px rgba(230,198,145,.55);
+    }
+    .sleeve-button[aria-pressed="true"] .sleeve-art { outline: 2px solid var(--gold); outline-offset: 4px; }
 
-      border-radius: 3px;
-      accent-color: var(--accent);
+    .sleeve-art {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      box-shadow: 0 10px 22px rgba(58,43,29,.2);
+      transition: outline .15s ease;
     }
 
-    .player-caption {
-      margin: 9px 0 0;
-      color: var(--subtle);
-      font-family: var(--sans);
-      font-size: 10px;
+    .sleeve-name {
+      display: block;
+      margin-top: 13px;
+      font: 14px/1.45 var(--serif);
+    }
+
+    .sleeve-meta {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font: 8px var(--sans);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .collection-note {
+      max-width: 170px;
+      margin: 8px 0 0;
+      color: var(--faint);
+      font-size: 12px;
+      font-style: italic;
       line-height: 1.7;
+      text-align: center;
     }
 
+    .drop-active .turntable { box-shadow: 0 0 0 3px rgba(170,137,96,.55), 0 28px 45px rgba(35,27,20,.24); }
 
-    /* DOWNLOAD */
+    /* TRACK INFORMATION + DOWNLOAD */
+    .track-details {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 20px;
+      margin-top: 27px;
+      padding: 0 4px 20px;
+      border-bottom: 1px solid var(--line);
+    }
 
-    .price-label {
-      margin-top: 28px;
-      color: var(--accent);
+    .track-kicker {
+      color: var(--gold);
+      font: 9px var(--sans);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .track-details h2 {
+      max-width: 650px;
+      margin: 9px 0 7px;
+      font-size: clamp(24px, 3.5vw, 35px);
+      font-weight: normal;
+      letter-spacing: -.7px;
+      line-height: 1.2;
+    }
+
+    .track-description {
+      margin: 0;
+      color: var(--muted);
       font-size: 13px;
       font-style: italic;
+      line-height: 1.8;
     }
+
+    .track-duration {
+      color: var(--muted);
+      font: 9px var(--sans);
+      letter-spacing: 1.5px;
+      white-space: nowrap;
+    }
+
+    .download-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 20px 4px 0;
+    }
+
+    .download-note { color: var(--muted); font-size: 12px; font-style: italic; line-height: 1.7; }
 
     .download-button {
-      display: flex;
-      justify-content: center;
+      display: inline-flex;
       align-items: center;
-      gap: 14px;
-
-      width: 100%;
-      margin-top: 15px;
-      padding: 19px 20px;
-
-      border: 1px solid var(--accent);
-      background: rgba(181, 169, 130, 0.08);
-      color: var(--text);
-
-      font-family: var(--sans);
-      font-size: 10px;
-      letter-spacing: 2px;
+      justify-content: center;
+      gap: 12px;
+      min-height: 44px;
+      padding: 0 19px;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      background: transparent;
+      font: 9px var(--sans);
+      letter-spacing: 1.7px;
       text-decoration: none;
       text-transform: uppercase;
-
-      transition: background 0.25s ease, color 0.25s ease;
+      transition: color .2s ease, background .2s ease;
     }
+    .download-button:hover { color: var(--paper-light); background: var(--ink); }
 
-    .download-button:hover {
-      background: var(--accent);
-      color: var(--background);
+    .status {
+      min-height: 16px;
+      margin: 12px 4px 0;
+      color: var(--muted);
+      font: 10px var(--sans);
+      letter-spacing: .4px;
     }
-
-    .download-arrow {
-      font-size: 16px;
-    }
-
-    .support-note {
-      margin-top: 18px;
-      color: var(--subtle);
-      font-family: var(--sans);
-      font-size: 10px;
-      line-height: 1.9;
-      text-align: center;
-    }
-
 
     /* FOOTER */
-
-    .store-footer {
-      padding: 38px 20px;
-      border-top: 1px solid var(--border);
-
-      color: var(--subtle);
-      font-family: var(--sans);
-      font-size: 9px;
-      letter-spacing: 2px;
-      line-height: 2;
+    .footer {
+      padding: 30px 20px 38px;
+      border-top: 1px solid var(--line);
+      color: var(--faint);
+      font: 9px/2 var(--sans);
+      letter-spacing: 1.8px;
       text-align: center;
     }
+    .footer a { color: var(--ink); text-decoration: none; }
 
-    .store-footer a {
-      color: var(--text);
-      text-decoration: none;
+    .audio-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
     }
 
-    .store-footer a:hover {
-      color: var(--accent);
+    @media (max-width: 760px) {
+      .intro { padding-top: 60px; }
+      .listening-room { width: min(100% - 30px, 620px); padding-top: 15px; }
+      .desk { grid-template-columns: 1fr; gap: 30px; padding: 22px 16px 25px; }
+      .turntable-wrap { width: 100%; }
+      .collection { display: grid; grid-template-columns: 1fr 110px 1fr; align-items: center; gap: 12px; }
+      .collection-title { grid-column: 1 / -1; text-align: center; }
+      .sleeve-button { grid-column: 2; max-width: 110px; }
+      .collection-note { grid-column: 1 / -1; max-width: none; margin: 0; }
+      .track-details { grid-template-columns: 1fr; gap: 8px; }
+      .track-duration { justify-self: start; }
     }
 
-
-    /* MOBILE */
-
-    @media (max-width: 700px) {
-      .store-nav {
-        padding: 20px;
-      }
-
-      .store-links {
-        gap: 20px;
-      }
-
-      .store-intro {
-        padding: 85px 22px 65px;
-      }
-
-      .store-intro h1 {
-        letter-spacing: -2px;
-      }
-
-      .release-section {
-        padding: 0 18px 85px;
-      }
-
-      .release-card {
-        grid-template-columns: 1fr;
-        gap: 30px;
-        padding: 18px;
-      }
-
-      .release-info {
-        padding: 10px 5px 12px;
-      }
-
-      .release-description {
-        max-width: 450px;
-      }
-    }
-
-    @media (max-width: 400px) {
-      .store-logo {
-        font-size: 22px;
-      }
-
-      .store-nav {
-        font-size: 9px;
-        letter-spacing: 1.5px;
-      }
-
-      .store-links {
-        gap: 14px;
-      }
-
-      .release-meta {
-        font-size: 9px;
-        letter-spacing: 1.5px;
-      }
+    @media (max-width: 430px) {
+      .nav { padding: 17px 19px; }
+      .logo { font-size: 24px; }
+      .nav-links { gap: 18px; font-size: 9px; letter-spacing: 1.5px; }
+      .intro { padding: 52px 20px 28px; }
+      .intro h1 { letter-spacing: -1.5px; }
+      .desk { padding: 16px 10px 22px; }
+      .turntable { border-radius: 18px; }
+      .tonearm-base { border-width: 3px; }
+      .track-details h2 { font-size: 25px; }
+      .download-row { align-items: flex-start; flex-direction: column; gap: 12px; }
+      .download-button { width: 100%; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
+      *, *::before, *::after {
         scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
       }
     }
   </style>
 </head>
 
-
 <body>
-
-  <div class="store-page">
-
-    <!-- NAVIGATION -->
-
-    <nav class="store-nav" aria-label="Main navigation">
-
-      <a href="index.html" class="store-logo">
-        Chi.
-      </a>
-
-      <div class="store-links">
+  <div class="page">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="logo" href="index.html">Chi.</a>
+      <div class="nav-links">
         <a href="index.html">Home</a>
-
-        <a
-          href="store.html"
-          class="active"
-          aria-current="page"
-        >
-          Music
-        </a>
+        <a class="active" href="store.html" aria-current="page">Music</a>
       </div>
-
     </nav>
 
-
-    <!-- INTRODUCTION -->
-
-    <header class="store-intro">
-
-      <div class="eyebrow">
-        A collection of sounds & memories
-      </div>
-
-      <h1>The Music Room</h1>
-
-      <p>
-        Somewhere to stay for a while.
-      </p>
-
-      <div class="intro-line"></div>
-
+    <header class="intro">
+      <div class="eyebrow">A little collection of sounds &amp; memories</div>
+      <h1>The Listening Room</h1>
+      <p>Find a record. Stay for a while.</p>
+      <div class="intro-rule"></div>
     </header>
 
+    <main class="listening-room">
+      <div class="desk-label">
+        <span>Chi. — Record collection</span>
+        <span>001 / 001</span>
+      </div>
 
-    <!-- MUSIC LIBRARY -->
+      <section class="desk" id="recordDesk" aria-label="Interactive record player">
+        <div class="turntable-wrap">
+          <div class="turntable" id="turntable" aria-label="Picture-disc turntable">
+            <div class="power-light" id="powerLight"></div>
 
-    <main class="release-section">
+            <div class="platter-area" id="platterArea">
+              <div class="platter-rim"></div>
+              <div class="platter-inner"></div>
+              <div class="record-disc" id="recordDisc">
+                <img
+                  class="record-art"
+                  id="recordArtwork"
+                  src="images/Obsessed to be someone you love.jpg"
+                  alt="Picture disc featuring the artwork for Obsessed to be someone you love"
+                  draggable="false"
+                >
+                <div class="record-grooves"></div>
+                <div class="record-shine"></div>
+              </div>
+              <div class="spindle"></div>
+              <svg class="progress-ring" viewBox="0 0 100 100" aria-hidden="true">
+                <circle class="progress-hit-area" cx="50" cy="50" r="48"></circle>
+                <circle class="progress-track" cx="50" cy="50" r="48"></circle>
+                <circle class="progress-value" id="progressRing" cx="50" cy="50" r="48" pathLength="100"></circle>
+              </svg>
+            </div>
 
-      <article class="release-card">
+            <div class="tonearm-base"></div>
+            <div class="tonearm" id="tonearm"></div>
 
-        <!-- COVER ART -->
+            <button class="deck-button main-play" id="playButton" type="button" aria-label="Place a record first" aria-pressed="false" disabled>
+              <span id="playIcon" aria-hidden="true">▶</span>
+            </button>
 
-        <div class="artwork-wrap">
+            <div class="volume-control" id="volumeKnob" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80"></div>
 
-          <img
-            src="images/Obsessed to be someone you love.jpg"
-            alt="Cover artwork for Obsessed to be someone you love"
-            loading="lazy"
-          >
+            <div class="skip-controls">
+              <button class="deck-button skip-button" id="previousButton" type="button" aria-label="Previous track" disabled>◀|</button>
+              <button class="deck-button skip-button" id="nextButton" type="button" aria-label="Next track" disabled>|▶</button>
+            </div>
 
+            <div class="speed-label">33⅓ RPM · Stereo</div>
+          </div>
+          <p class="turntable-hint">The turntable is waiting. Drag a record from the shelf to place it on the platter.</p>
         </div>
 
-
-        <!-- SONG DETAILS -->
-
-        <div class="release-info">
-
-          <div class="release-number">
-            001 — FIRST RELEASE
-          </div>
-
-          <h2>
-            Obsessed to be someone you love
-          </h2>
-
-          <p class="release-description">
-            Some feelings are difficult to put into words.
-            This is one of them.
-
-            <br><br>
-
-            A little piece of me, available for you to take home.
-          </p>
-
-
-          <div class="release-divider"></div>
-
-
-          <div class="release-meta">
-            <span>Chi.</span>
-            <span>Single · Digital</span>
-          </div>
-
-
-          <!-- LISTEN -->
-
-          <div class="player-heading">
-            Listen to the song
-          </div>
-
-          <audio
-            class="audio-player"
-            controls
-            preload="metadata"
-            aria-label="Listen to Obsessed to be someone you love"
+        <aside class="collection" aria-label="Record collection">
+          <h2 class="collection-title">On the shelf</h2>
+          <button
+            class="sleeve-button"
+            id="recordSleeve"
+            type="button"
+            draggable="false"
+            aria-pressed="false"
+            aria-label="Place Obsessed to be someone you love on the turntable"
           >
-            <source
-              src="music/Obsessed%20to%20be%20someone%20you%20love.mp3"
-              type="audio/mpeg"
+            <img
+              class="sleeve-art"
+              src="images/Obsessed to be someone you love.jpg"
+              alt=""
+              draggable="false"
             >
+            <span class="sleeve-name">Obsessed to be someone you love</span>
+            <span class="sleeve-meta">Chi. · Single</span>
+          </button>
+          <p class="collection-note">A small collection, growing one song at a time.</p>
+        </aside>
+      </section>
 
-            Your browser does not support audio playback.
-          </audio>
-
-          <p class="player-caption">
-            Take your time. There's no rush.
-          </p>
-
-
-          <!-- DOWNLOAD -->
-
-          <div class="price-label">
-            Free download · Optional support coming soon
-          </div>
-
-          <a
-            class="download-button"
-            href="https://chi-music-store.hominhchi365.workers.dev/api/download/obsessed-to-be-someone-you-love"
-          >
-            <span>Download the song</span>
-            <span class="download-arrow" aria-hidden="true">↓</span>
-          </a>
-
-          <p class="support-note">
-            Thank you for listening.
-            <br>
-            It means more than you know.
-          </p>
-
+      <section class="track-details" aria-labelledby="trackTitle">
+        <div>
+          <div class="track-kicker">001 — First release</div>
+          <h2 id="trackTitle">Obsessed to be someone you love</h2>
+          <p class="track-description">Some feelings are difficult to put into words. This is one of them.</p>
         </div>
+        <div class="track-duration" id="trackDuration">SINGLE · DIGITAL</div>
+      </section>
 
-      </article>
+      <div class="download-row">
+        <div class="download-note">A little piece of me, available for you to take home.<br>Free download · Optional support coming soon.</div>
+        <a
+          class="download-button"
+          href="https://chi-music-store.hominhchi365.workers.dev/api/download/obsessed-to-be-someone-you-love"
+        >
+          <span>Download the song</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+      <p class="status" id="playerStatus" role="status" aria-live="polite">Ready when you are.</p>
 
+      <audio class="audio-hidden" id="musicAudio" preload="metadata" aria-label="Obsessed to be someone you love">
+        <source src="music/Obsessed%20to%20be%20someone%20you%20love.mp3" type="audio/mpeg">
+        Your browser does not support audio playback.
+      </audio>
     </main>
 
-
-    <!-- FOOTER -->
-
-    <footer class="store-footer">
-
+    <footer class="footer">
       <a href="index.html">Chi.</a>
-
       &nbsp; · &nbsp;
-
       MUSIC, MEMORIES, AND EVERYTHING IN BETWEEN.
-
     </footer>
-
   </div>
 
+  <script>
+    (() => {
+      const audio = document.getElementById('musicAudio');
+      const playButton = document.getElementById('playButton');
+      const playIcon = document.getElementById('playIcon');
+      const recordDisc = document.getElementById('recordDisc');
+      const progressRing = document.getElementById('progressRing');
+      const progressRingSvg = document.querySelector('.progress-ring');
+      const tonearm = document.getElementById('tonearm');
+      const powerLight = document.getElementById('powerLight');
+      const status = document.getElementById('playerStatus');
+      const volumeKnob = document.getElementById('volumeKnob');
+      const sleeve = document.getElementById('recordSleeve');
+      const desk = document.getElementById('recordDesk');
+      const turntable = document.getElementById('turntable');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      audio.volume = 0.8;
+
+      let draggingVolume = false;
+      let recordLoaded = false;
+      let draggingSleeve = false;
+      let sleeveWasMoved = false;
+      let dragPreview = null;
+      let dragStartX = 0;
+      let dragStartY = 0;
+      let dragPointerId = null;
+      let suppressSleeveClick = false;
+
+      // Record rotation is animated in JavaScript so it can coast to a stop.
+      let rotation = 0;
+      let rotationSpeed = 0;
+      let targetSpeed = 200; // degrees per second at normal playback
+      let animationFrame = null;
+      let lastFrame = 0;
+
+      function animateRecord(timestamp) {
+        if (!lastFrame) lastFrame = timestamp;
+
+        const delta = Math.min((timestamp - lastFrame) / 1000, 0.05);
+        lastFrame = timestamp;
+
+        // Smooth acceleration and deceleration.
+        // At 140 degrees/second², the record takes about 1.4 seconds to coast to rest.
+        const acceleration = 140;
+        const difference = targetSpeed - rotationSpeed;
+        const maximumChange = acceleration * delta;
+
+        if (Math.abs(difference) <= maximumChange) {
+          rotationSpeed = targetSpeed;
+        } else {
+          rotationSpeed += Math.sign(difference) * maximumChange;
+        }
+
+        rotation = (rotation + rotationSpeed * delta) % 360;
+        recordDisc.style.transform = `rotate(${rotation}deg)`;
+
+        // Once paused, keep the final angle and stop requesting animation frames.
+        if (targetSpeed === 0 && rotationSpeed === 0) {
+          animationFrame = null;
+          lastFrame = 0;
+          return;
+        }
+
+        animationFrame = requestAnimationFrame(animateRecord);
+      }
+
+      function spinRecord(playing) {
+        if (reducedMotion) return;
+
+        targetSpeed = playing ? 200 : 0;
+
+        if (animationFrame === null) {
+          lastFrame = 0;
+          animationFrame = requestAnimationFrame(animateRecord);
+        }
+      }
+
+      function loadRecord() {
+        if (recordLoaded) return;
+
+        recordLoaded = true;
+        recordDisc.classList.add('loaded');
+        progressRingSvg.classList.add('loaded');
+        playButton.disabled = false;
+        playButton.setAttribute('aria-label', 'Play song');
+        sleeve.setAttribute('aria-pressed', 'true');
+        status.textContent = 'Record placed. Press play when you are ready.';
+      }
+
+      function updateVolume(value) {
+        const volume = Math.max(0, Math.min(1, value));
+        audio.volume = volume;
+
+        const percent = Math.round(volume * 100);
+        volumeKnob.setAttribute('aria-valuenow', String(percent));
+        volumeKnob.style.setProperty('--volume-angle', `${-135 + volume * 270}deg`);
+      }
+
+      function updateProgress() {
+        if (!Number.isFinite(audio.duration) || audio.duration <= 0) {
+          progressRing.style.strokeDashoffset = '100';
+          return;
+        }
+
+        const progress = Math.min(1, audio.currentTime / audio.duration);
+        progressRing.style.strokeDashoffset = String(100 - progress * 100);
+      }
+
+      function setPlaying(playing) {
+        playIcon.textContent = playing ? 'Ⅱ' : '▶';
+        playButton.setAttribute('aria-label', playing ? 'Pause song' : 'Play song');
+        playButton.setAttribute('aria-pressed', String(playing));
+
+        spinRecord(playing);
+
+        tonearm.classList.toggle('playing', playing);
+        powerLight.classList.toggle('on', playing);
+      }
+
+      async function togglePlayback() {
+        if (!recordLoaded) {
+          status.textContent = 'Choose a record from the shelf first.';
+          return;
+        }
+
+        if (audio.paused) {
+          status.textContent = 'Getting the song ready…';
+
+          try {
+            await audio.play();
+          } catch (error) {
+            status.textContent = 'Could not play the song. Please try again.';
+            console.error('Audio playback failed:', error);
+          }
+        } else {
+          audio.pause();
+        }
+      }
+
+      playButton.addEventListener('click', togglePlayback);
+
+      // Clicking the sleeve places the record without autoplay.
+      sleeve.addEventListener('click', () => {
+        if (suppressSleeveClick) {
+          suppressSleeveClick = false;
+          return;
+        }
+        loadRecord();
+      });
+
+      // Custom pointer drag: the artwork becomes a floating, tilted picture disc
+      // that follows the pointer instead of showing the browser's default ghost image.
+      function moveDragPreview(x, y) {
+        if (!dragPreview) return;
+
+        dragPreview.style.left = `${x}px`;
+        dragPreview.style.top = `${y}px`;
+
+        const rect = turntable.getBoundingClientRect();
+        const overTurntable =
+          x >= rect.left && x <= rect.right &&
+          y >= rect.top && y <= rect.bottom;
+
+        dragPreview.classList.toggle('over-turntable', overTurntable);
+        desk.classList.toggle('drop-active', overTurntable);
+      }
+
+      function finishSleeveDrag(event) {
+        if (!draggingSleeve || event.pointerId !== dragPointerId) return;
+
+        const rect = turntable.getBoundingClientRect();
+        const droppedOnTurntable =
+          event.clientX >= rect.left && event.clientX <= rect.right &&
+          event.clientY >= rect.top && event.clientY <= rect.bottom;
+
+        draggingSleeve = false;
+        dragPointerId = null;
+        sleeve.classList.remove('dragging');
+        desk.classList.remove('drop-active');
+
+        if (dragPreview) {
+          dragPreview.remove();
+          dragPreview = null;
+        }
+
+        if (sleeveWasMoved && droppedOnTurntable) {
+          loadRecord();
+        }
+
+        // A simple click still places the record; a real drag suppresses the click.
+        if (sleeveWasMoved) {
+          suppressSleeveClick = true;
+          window.setTimeout(() => { suppressSleeveClick = false; }, 250);
+        }
+
+        sleeveWasMoved = false;
+      }
+
+      sleeve.addEventListener('pointerdown', (event) => {
+        if (event.button !== undefined && event.button !== 0) return;
+
+        draggingSleeve = true;
+        sleeveWasMoved = false;
+        dragPointerId = event.pointerId;
+        dragStartX = event.clientX;
+        dragStartY = event.clientY;
+
+        const image = sleeve.querySelector('.sleeve-art');
+        dragPreview = document.createElement('div');
+        dragPreview.className = 'vinyl-drag-preview';
+        const previewImage = document.createElement('img');
+        previewImage.src = image.currentSrc || image.src;
+        previewImage.alt = '';
+        dragPreview.appendChild(previewImage);
+        document.body.appendChild(dragPreview);
+
+        sleeve.classList.add('dragging');
+        moveDragPreview(event.clientX, event.clientY);
+        sleeve.setPointerCapture(event.pointerId);
+      });
+
+      sleeve.addEventListener('pointermove', (event) => {
+        if (!draggingSleeve || event.pointerId !== dragPointerId) return;
+
+        const distance = Math.hypot(event.clientX - dragStartX, event.clientY - dragStartY);
+        if (distance > 5) {
+          sleeveWasMoved = true;
+          moveDragPreview(event.clientX, event.clientY);
+        }
+      });
+
+      sleeve.addEventListener('pointerup', finishSleeveDrag);
+      sleeve.addEventListener('pointercancel', (event) => {
+        if (!draggingSleeve || event.pointerId !== dragPointerId) return;
+        draggingSleeve = false;
+        dragPointerId = null;
+        sleeve.classList.remove('dragging');
+        desk.classList.remove('drop-active');
+        if (dragPreview) {
+          dragPreview.remove();
+          dragPreview = null;
+        }
+      });
+
+      // Click anywhere on the circular progress track or glowing progress stroke to seek.
+      function seekFromProgressPointer(event) {
+        if (!recordLoaded || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
+
+        const svgRect = progressRingSvg.getBoundingClientRect();
+        const centerX = svgRect.left + svgRect.width / 2;
+        const centerY = svgRect.top + svgRect.height / 2;
+        const angle = Math.atan2(event.clientY - centerY, event.clientX - centerX);
+        const normalizedAngle = (angle + Math.PI / 2 + Math.PI * 2) % (Math.PI * 2);
+        const progress = normalizedAngle / (Math.PI * 2);
+
+        audio.currentTime = progress * audio.duration;
+        updateProgress();
+
+        if (audio.paused) {
+          status.textContent = 'Position changed. Press play when you are ready.';
+        }
+      }
+
+      progressRingSvg.addEventListener('pointerdown', (event) => {
+        if (!recordLoaded) return;
+        event.preventDefault();
+        seekFromProgressPointer(event);
+      });
+
+      audio.addEventListener('play', () => {
+        setPlaying(true);
+        status.textContent = 'Now playing.';
+      });
+
+      audio.addEventListener('pause', () => {
+        setPlaying(false);
+        if (!audio.ended) status.textContent = 'Paused.';
+      });
+
+      audio.addEventListener('timeupdate', updateProgress);
+
+      audio.addEventListener('loadedmetadata', () => {
+        const minutes = Math.floor(audio.duration / 60);
+        const seconds = String(Math.floor(audio.duration % 60)).padStart(2, '0');
+        document.getElementById('trackDuration').textContent = `SINGLE · ${minutes}:${seconds}`;
+        updateProgress();
+      });
+
+      audio.addEventListener('ended', () => {
+        setPlaying(false);
+        progressRing.style.strokeDashoffset = '100';
+        status.textContent = 'Thanks for listening.';
+      });
+
+      audio.addEventListener('waiting', () => {
+        status.textContent = 'Loading…';
+      });
+
+      audio.addEventListener('error', () => {
+        setPlaying(false);
+        status.textContent = 'Could not load the song. Please try again later.';
+      });
+
+      // The volume knob responds to vertical dragging and keyboard input.
+      volumeKnob.addEventListener('pointerdown', (event) => {
+        draggingVolume = true;
+        volumeKnob.setPointerCapture(event.pointerId);
+
+        const rect = volumeKnob.getBoundingClientRect();
+        updateVolume(1 - (event.clientY - rect.top) / rect.height);
+      });
+
+      volumeKnob.addEventListener('pointermove', (event) => {
+        if (!draggingVolume) return;
+
+        const rect = volumeKnob.getBoundingClientRect();
+        updateVolume(1 - (event.clientY - rect.top) / rect.height);
+      });
+
+      volumeKnob.addEventListener('pointerup', () => {
+        draggingVolume = false;
+      });
+
+      volumeKnob.addEventListener('pointercancel', () => {
+        draggingVolume = false;
+      });
+
+      volumeKnob.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowUp' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          updateVolume(audio.volume + 0.05);
+        } else if (event.key === 'ArrowDown' || event.key === 'ArrowLeft') {
+          event.preventDefault();
+          updateVolume(audio.volume - 0.05);
+        } else if (event.key === 'Home') {
+          event.preventDefault();
+          updateVolume(0);
+        } else if (event.key === 'End') {
+          event.preventDefault();
+          updateVolume(1);
+        }
+      });
+
+      updateVolume(0.8);
+      setPlaying(false);
+    })();
+  </script>
 </body>
 </html>
