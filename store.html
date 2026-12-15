@@ -4,48 +4,113 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Music Store — CHI.</title>
-  <link rel="stylesheet" href="style.css">
+
+  <title>The Music Room — Chi.</title>
+  <meta
+    name="description"
+    content="A collection of sounds and memories by Chi. Listen and download music."
+  >
 
   <style>
+    /* ------------------------------
+       FOUNDATION
+    ------------------------------ */
+
     * {
       box-sizing: border-box;
     }
 
+    :root {
+      --background: #171914;
+      --surface: #202219;
+      --surface-light: #27291f;
+
+      --text: #f0ebdd;
+      --muted: #aaa99b;
+      --subtle: #77796d;
+
+      --accent: #b5a982;
+      --border: rgba(240, 235, 221, 0.12);
+
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
-      background:
-        radial-gradient(ellipse at 50% 25%, rgba(119, 85, 125, .17), transparent 55%),
-        #100e13;
-      color: #e9e1e8;
-      font-family: Georgia, serif;
+      background: var(--background);
+      color: var(--text);
+      font-family: var(--serif);
+      -webkit-font-smoothing: antialiased;
     }
 
     a {
       color: inherit;
     }
 
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 5px;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--background);
+    }
+
+
+    /* ------------------------------
+       PAGE
+    ------------------------------ */
+
     .store-page {
       min-height: 100vh;
       overflow: hidden;
+
+      background:
+        radial-gradient(
+          ellipse at 50% 20%,
+          rgba(181, 169, 130, 0.07),
+          transparent 55%
+        ),
+        var(--background);
     }
 
+
+    /* ------------------------------
+       NAVIGATION
+    ------------------------------ */
+
     .store-nav {
-      max-width: 1100px;
-      margin: auto;
-      padding: 30px 28px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+
+      width: 100%;
+      padding: 22px max(28px, calc((100% - 1100px) / 2));
+
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid rgba(255,255,255,.09);
-      font-family: Arial, sans-serif;
-      font-size: 12px;
+
+      background: rgba(23, 25, 20, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+
+      border-bottom: 1px solid var(--border);
+
+      font-family: var(--sans);
+      font-size: 10px;
       letter-spacing: 2px;
       text-transform: uppercase;
     }
 
     .store-logo {
-      font-family: Georgia, serif;
+      font-family: var(--serif);
       font-size: 25px;
       letter-spacing: 1px;
       text-decoration: none;
@@ -53,60 +118,94 @@
 
     .store-links {
       display: flex;
-      gap: 28px;
+      align-items: center;
+      gap: 30px;
     }
 
     .store-links a {
+      color: var(--muted);
       text-decoration: none;
-      opacity: .65;
-      transition: opacity .25s;
+      transition: color 0.25s ease;
     }
 
-    .store-links a:hover {
-      opacity: 1;
+    .store-links a:hover,
+    .store-links a.active {
+      color: var(--accent);
     }
+
+
+    /* ------------------------------
+       INTRODUCTION
+    ------------------------------ */
 
     .store-intro {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 110px 24px 85px;
       text-align: center;
-      padding: 95px 20px 65px;
     }
 
     .eyebrow {
-      color: #b99dbb;
-      font-family: Arial, sans-serif;
+      color: var(--accent);
+      font-family: var(--sans);
       font-size: 10px;
       letter-spacing: 4px;
+      line-height: 1.8;
       text-transform: uppercase;
     }
 
     .store-intro h1 {
-      font-size: clamp(48px, 8vw, 82px);
+      margin: 24px 0 18px;
+
+      font-size: clamp(52px, 8vw, 88px);
       font-weight: normal;
       letter-spacing: -3px;
-      margin: 20px 0 15px;
+      line-height: 1.05;
     }
 
     .store-intro p {
-      color: #a99eaa;
-      font-size: 15px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
       font-style: italic;
+      line-height: 1.8;
     }
 
+    .intro-line {
+      width: 35px;
+      height: 1px;
+      margin: 35px auto 0;
+      background: var(--accent);
+      opacity: 0.7;
+    }
+
+
+    /* ------------------------------
+       RELEASE SECTION
+    ------------------------------ */
+
     .release-section {
-      max-width: 950px;
+      max-width: 1000px;
       margin: 0 auto;
-      padding: 15px 28px 110px;
+      padding: 0 28px 120px;
     }
 
     .release-card {
       display: grid;
-      grid-template-columns: 1.05fr .95fr;
-      background: rgba(255,255,255,.025);
-      border: 1px solid rgba(255,255,255,.09);
-      padding: 24px;
-      gap: 48px;
+      grid-template-columns: 1fr 0.9fr;
       align-items: center;
+      gap: 65px;
+
+      padding: 32px;
+
+      background: rgba(255, 255, 255, 0.018);
+      border: 1px solid var(--border);
     }
+
+
+    /* ------------------------------
+       ARTWORK
+    ------------------------------ */
 
     .artwork-wrap {
       position: relative;
@@ -115,56 +214,72 @@
     .artwork-wrap img {
       display: block;
       width: 100%;
-      aspect-ratio: 1;
+      aspect-ratio: 1 / 1;
       object-fit: cover;
-      box-shadow: 0 20px 65px rgba(0,0,0,.4);
+
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
     }
 
+
+    /* ------------------------------
+       RELEASE INFORMATION
+    ------------------------------ */
+
     .release-info {
-      padding: 15px 15px 15px 0;
+      padding: 15px 12px 15px 0;
     }
 
     .release-number {
-      color: #a98eae;
-      font-family: Arial, sans-serif;
+      color: var(--accent);
+      font-family: var(--sans);
       font-size: 10px;
       letter-spacing: 3px;
     }
 
     .release-info h2 {
-      font-size: clamp(30px, 4vw, 43px);
+      margin: 25px 0 20px;
+
+      font-size: clamp(32px, 4vw, 46px);
       font-weight: normal;
-      line-height: 1.17;
-      margin: 25px 0 18px;
+      line-height: 1.16;
+      letter-spacing: -1px;
     }
 
     .release-description {
-      color: #aaa0ad;
+      max-width: 340px;
+      color: var(--muted);
       font-size: 14px;
-      line-height: 1.9;
-      max-width: 330px;
+      line-height: 2;
     }
 
     .release-divider {
+      width: 100%;
       height: 1px;
-      background: rgba(255,255,255,.12);
-      margin: 30px 0 22px;
+      margin: 32px 0 22px;
+      background: var(--border);
     }
 
     .release-meta {
       display: flex;
       justify-content: space-between;
-      color: #9f94a1;
-      font-family: Arial, sans-serif;
+      gap: 15px;
+
+      color: var(--subtle);
+      font-family: var(--sans);
       font-size: 10px;
       letter-spacing: 2px;
       text-transform: uppercase;
     }
 
+
+    /* ------------------------------
+       DOWNLOAD
+    ------------------------------ */
+
     .price-label {
-      margin-top: 25px;
+      margin-top: 30px;
+      color: var(--accent);
       font-size: 13px;
-      color: #bca9be;
       font-style: italic;
     }
 
@@ -172,147 +287,281 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
+
       width: 100%;
-      margin-top: 15px;
-      padding: 17px 20px;
-      border: 1px solid #b99dbb;
-      color: #f0e8f0;
-      background: rgba(185,157,187,.09);
-      text-decoration: none;
-      font-family: Arial, sans-serif;
-      font-size: 11px;
+      margin-top: 17px;
+      padding: 19px 20px;
+
+      border: 1px solid var(--accent);
+      background: rgba(181, 169, 130, 0.08);
+      color: var(--text);
+
+      font-family: var(--sans);
+      font-size: 10px;
       letter-spacing: 2px;
+      text-decoration: none;
       text-transform: uppercase;
-      transition: .3s ease;
+
+      transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
     }
 
     .download-button:hover {
-      background: #b99dbb;
-      color: #17121a;
+      background: var(--accent);
+      color: var(--background);
+    }
+
+    .download-arrow {
+      font-size: 16px;
+      transition: transform 0.25s ease;
+    }
+
+    .download-button:hover .download-arrow {
+      transform: translateY(3px);
     }
 
     .support-note {
-      text-align: center;
-      color: #827985;
-      font-family: Arial, sans-serif;
+      margin-top: 18px;
+      color: var(--subtle);
+      font-family: var(--sans);
       font-size: 10px;
-      line-height: 1.7;
-      margin-top: 14px;
+      line-height: 1.9;
+      text-align: center;
     }
 
+
+    /* ------------------------------
+       FOOTER
+    ------------------------------ */
+
     .store-footer {
-      text-align: center;
-      padding: 35px 20px;
-      border-top: 1px solid rgba(255,255,255,.08);
-      color: #827985;
-      font-family: Arial, sans-serif;
-      font-size: 10px;
+      padding: 38px 20px;
+
+      border-top: 1px solid var(--border);
+
+      color: var(--subtle);
+      font-family: var(--sans);
+      font-size: 9px;
       letter-spacing: 2px;
+      line-height: 2;
+      text-align: center;
     }
 
     .store-footer a {
+      color: var(--text);
       text-decoration: none;
+      transition: color 0.25s ease;
     }
 
-    @media (max-width: 680px) {
+    .store-footer a:hover {
+      color: var(--accent);
+    }
+
+
+    /* ------------------------------
+       RESPONSIVE
+    ------------------------------ */
+
+    @media (max-width: 700px) {
       .store-nav {
-        padding: 23px 20px;
+        padding: 20px;
       }
 
       .store-links {
-        gap: 16px;
+        gap: 20px;
       }
 
       .store-intro {
-        padding: 75px 20px 45px;
+        padding: 85px 22px 65px;
+      }
+
+      .store-intro h1 {
+        letter-spacing: -2px;
+      }
+
+      .release-section {
+        padding: 0 18px 85px;
       }
 
       .release-card {
         grid-template-columns: 1fr;
-        gap: 25px;
-        padding: 16px;
+        gap: 30px;
+        padding: 18px;
       }
 
       .release-info {
-        padding: 12px 5px 15px;
+        padding: 10px 5px 12px;
+      }
+
+      .release-info h2 {
+        max-width: 450px;
+      }
+
+      .release-description {
+        max-width: 450px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .store-logo {
+        font-size: 22px;
+      }
+
+      .store-nav {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+      }
+
+      .store-links {
+        gap: 14px;
+      }
+
+      .release-meta {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
 </head>
 
+
 <body>
-<div class="store-page">
+  <div class="store-page">
 
-  <nav class="store-nav">
-    <a href="index.html" class="store-logo">CHI.</a>
+    <!-- NAVIGATION -->
 
-    <div class="store-links">
-      <a href="index.html">Home</a>
-      <a href="store.html">Music</a>
-    </div>
-  </nav>
+    <nav class="store-nav" aria-label="Main navigation">
 
-  <header class="store-intro">
-    <div class="eyebrow">A collection of sounds & memories</div>
-    <h1>The Music Room</h1>
-    <p>Something to take with you.</p>
-  </header>
+      <a href="index.html" class="store-logo">
+        Chi.
+      </a>
 
-  <main class="release-section">
-    <article class="release-card">
-
-      <div class="artwork-wrap">
-        <img
-          src="images/Obsessed to be someone you love.jpg"
-          alt="Obsessed to be someone you love cover artwork"
-        >
-      </div>
-
-      <div class="release-info">
-        <div class="release-number">001 — FIRST RELEASE</div>
-
-        <h2>Obsessed to be someone you love</h2>
-
-        <p class="release-description">
-          Some feelings are difficult to put into words.
-          This is one of them.
-
-          <br><br>
-          A little piece of me, available for you to take home.
-        </p>
-
-        <div class="release-divider"></div>
-
-        <div class="release-meta">
-          <span>CHI.</span>
-          <span>Single · Digital</span>
-        </div>
-
-        <div class="price-label">
-          Free download · Optional support coming soon
-        </div>
-
-        <a
-          class="download-button"
-          href="https://chi-music-store.hominhchi365.workers.dev/api/download/obsessed-to-be-someone-you-love"
-        >
-          Download the song <span>↓</span>
+      <div class="store-links">
+        <a href="index.html">Home</a>
+        <a href="store.html" class="active" aria-current="page">
+          Music
         </a>
-
-        <p class="support-note">
-          Thank you for listening.<br>
-          It means more than you know.
-        </p>
       </div>
 
-    </article>
-  </main>
+    </nav>
 
-  <footer class="store-footer">
-    <a href="index.html">CHI.</a> &nbsp;·&nbsp; MUSIC, MEMORIES, AND EVERYTHING IN BETWEEN.
-  </footer>
 
-</div>
+    <!-- INTRODUCTION -->
+
+    <header class="store-intro">
+
+      <div class="eyebrow">
+        A collection of sounds & memories
+      </div>
+
+      <h1>The Music Room</h1>
+
+      <p>
+        Something to take with you.
+      </p>
+
+      <div class="intro-line"></div>
+
+    </header>
+
+
+    <!-- RELEASE -->
+
+    <main class="release-section">
+
+      <article class="release-card">
+
+        <div class="artwork-wrap">
+
+          <img
+            src="images/Obsessed to be someone you love.jpg"
+            alt="Cover artwork for Obsessed to be someone you love"
+            loading="lazy"
+          >
+
+        </div>
+
+
+        <div class="release-info">
+
+          <div class="release-number">
+            001 — FIRST RELEASE
+          </div>
+
+          <h2>
+            Obsessed to be someone you love
+          </h2>
+
+          <p class="release-description">
+            Some feelings are difficult to put into words.
+            This is one of them.
+
+            <br><br>
+
+            A little piece of me, available for you to take home.
+          </p>
+
+
+          <div class="release-divider"></div>
+
+
+          <div class="release-meta">
+            <span>Chi.</span>
+            <span>Single · Digital</span>
+          </div>
+
+
+          <!-- DOWNLOAD -->
+
+          <div class="price-label">
+            Free download · Optional support coming soon
+          </div>
+
+          <a
+            class="download-button"
+            href="https://chi-music-store.hominhchi365.workers.dev/api/download/obsessed-to-be-someone-you-love"
+          >
+            <span>Download the song</span>
+            <span class="download-arrow" aria-hidden="true">↓</span>
+          </a>
+
+          <p class="support-note">
+            Thank you for listening.
+            <br>
+            It means more than you know.
+          </p>
+
+        </div>
+
+      </article>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="store-footer">
+
+      <a href="index.html">Chi.</a>
+
+      &nbsp; · &nbsp;
+
+      MUSIC, MEMORIES, AND EVERYTHING IN BETWEEN.
+
+    </footer>
+
+  </div>
 </body>
 </html>
