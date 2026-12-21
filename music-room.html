@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#eee5d5">
-  <title>The Listening Room — Chi.</title>
-  <meta name="description" content="A little collection of sounds and memories by Chi.">
+  <title>The Listening Room — chi.</title>
+  <meta name="description" content="A little collection of sounds and memories by chi.">
 
   <style>
     /* -------------------------------------------------------
-       CHI. — THE LISTENING ROOM
+       chi. — THE LISTENING ROOM
        A quiet, letter-inspired record listening experience.
     ------------------------------------------------------- */
 
@@ -53,38 +53,52 @@
 
     .page { min-height: 100vh; overflow: hidden; }
 
-    /* NAVIGATION */
-    .nav {
+    /* NAVIGATION — shared with the homepage and about page */
+    .site-nav {
       position: sticky;
       top: 0;
       z-index: 20;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 21px max(28px, calc((100% - 1160px) / 2));
+      gap: 24px;
+      padding: 19px 7%;
+      background: rgba(238, 230, 215, .91);
       border-bottom: 1px solid var(--line);
-      background: rgba(238, 229, 213, .88);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
     }
 
     .logo {
       color: var(--ink);
-      font-size: 27px;
-      letter-spacing: .5px;
+      font-family: var(--serif);
+      font-size: 29px;
+      letter-spacing: -1.8px;
       text-decoration: none;
     }
 
     .nav-links {
       display: flex;
-      gap: 30px;
-      font: 10px var(--sans);
-      letter-spacing: 2px;
-      text-transform: uppercase;
+      align-items: center;
+      gap: clamp(18px, 3.5vw, 42px);
+      margin: 0;
+      padding: 0;
+      list-style: none;
     }
 
-    .nav-links a { color: var(--muted); text-decoration: none; transition: color .2s ease; }
-    .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+    .nav-links a {
+      display: inline-block;
+      padding: 9px 0;
+      color: var(--ink-soft);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color .2s ease;
+    }
+
+    .nav-links a:hover { color: var(--wine); }
 
     /* INTRODUCTION */
     .intro {
@@ -139,9 +153,9 @@
 
     .desk {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 190px;
+      grid-template-columns: minmax(0, 1fr);
       align-items: center;
-      gap: clamp(25px, 5vw, 62px);
+      gap: clamp(30px, 4vw, 46px);
       padding: clamp(22px, 4vw, 48px);
       border: 1px solid rgba(73, 56, 43, .13);
       background: rgba(255,255,255,.23);
@@ -298,7 +312,7 @@
 
     .progress-track, .progress-value {
       fill: none;
-      stroke-width: 1.8;
+      stroke-width: 1.4;
     }
     .progress-track {
       stroke: rgba(255,255,255,.17);
@@ -312,6 +326,12 @@
       pointer-events: stroke;
       filter: drop-shadow(0 0 2px rgba(255,239,211,1)) drop-shadow(0 0 7px rgba(230,198,145,.9)) drop-shadow(0 0 15px rgba(230,198,145,.65));
       transition: stroke-dashoffset .12s linear;
+    }
+
+    .progress-head {
+      fill: #e6d6b9;
+      pointer-events: none;
+      transition: cx .12s linear, cy .12s linear;
     }
 
     /* TONEARM */
@@ -405,6 +425,19 @@
       box-shadow: 0 0 8px rgba(230,198,145,.58), 0 0 21px rgba(230,198,145,.38), 0 3px 6px rgba(0,0,0,.55), inset 0 1px 1px rgba(255,255,255,.2);
     }
 
+    .loop-button {
+      left: 12.5%;
+      bottom: 8%;
+      width: clamp(29px, 4.5%, 37px);
+      aspect-ratio: 1;
+      font: 15px var(--sans);
+    }
+
+    .loop-button[aria-pressed="true"] {
+      color: #f3dfb9;
+      box-shadow: 0 0 8px rgba(230,198,145,.58), 0 0 18px rgba(230,198,145,.32), 0 3px 6px rgba(0,0,0,.55), inset 0 1px 1px rgba(255,255,255,.2);
+    }
+
     .deck-button:disabled { opacity: .35; cursor: not-allowed; filter: none; box-shadow: 0 3px 6px rgba(0,0,0,.4); }
 
     .main-play {
@@ -418,13 +451,19 @@
     .skip-controls {
       position: absolute;
       z-index: 9;
-      right: 7.1%;
-      bottom: 7.2%;
+      right: 9%;
+      bottom: 9%;
       display: flex;
-      gap: clamp(8px, 1.5vw, 17px);
+      align-items: center;
+      gap: clamp(9px, 1.4vw, 15px);
     }
 
-    .skip-button { width: clamp(25px, 4.2%, 36px); aspect-ratio: 1; font: 11px var(--sans); }
+    .skip-button {
+      flex: 0 0 auto;
+      width: clamp(29px, 4.5%, 37px);
+      aspect-ratio: 1;
+      font: 10px var(--sans);
+    }
     .skip-button:disabled { opacity: .32; cursor: not-allowed; transform: none; }
 
     .power-light {
@@ -502,41 +541,135 @@
       text-align: center;
     }
 
-    /* RECORD SLEEVE / COLLECTION */
+    /* FRONT-FACING RECORD SHELF */
     .collection {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      width: 100%;
+      padding: 22px 24px 20px;
+      border: 1px solid rgba(73, 56, 43, .14);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.78), rgba(255,255,255,0) 42%),
+        linear-gradient(180deg, #f4efe6, #e9e1d5);
+      box-shadow: 0 10px 24px rgba(48, 38, 28, .08), inset 0 1px rgba(255,255,255,.85);
+    }
+
+    .collection::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 7px;
+      background: linear-gradient(180deg, #d9cfc0, #c9bdac);
+      box-shadow: 0 4px 8px rgba(35, 25, 18, .09);
+    }
+
+    .collection-heading {
       display: flex;
-      flex-direction: column;
-      align-items: center;
+      align-items: baseline;
+      justify-content: space-between;
       gap: 16px;
     }
 
     .collection-title {
-      align-self: stretch;
-      margin: 0 0 2px;
-      color: var(--muted);
+      margin: 0;
+      color: #62574a;
       font: 9px var(--sans);
-      letter-spacing: 2px;
-      text-align: left;
+      letter-spacing: 2.2px;
       text-transform: uppercase;
     }
 
+    .collection-caption {
+      margin: 0;
+      color: rgba(98,87,74,.72);
+      font: italic 11px var(--serif);
+    }
+
+    .shelf-track {
+      display: flex;
+      align-items: flex-start;
+      gap: clamp(17px, 3vw, 30px);
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 8px 5px 18px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(98,87,74,.32) transparent;
+      scroll-snap-type: x proximity;
+    }
+
+    .shelf-track::-webkit-scrollbar { height: 5px; }
+    .shelf-track::-webkit-scrollbar-thumb {
+      border-radius: 5px;
+      background: rgba(98,87,74,.32);
+    }
+
     .sleeve-button {
-      width: 100%;
-      max-width: 170px;
+      flex: 0 0 clamp(112px, 16vw, 166px);
+      width: clamp(112px, 16vw, 166px);
       padding: 0;
       border: 0;
       background: transparent;
-      color: var(--ink);
+      color: #51483e;
       text-align: left;
       cursor: grab;
       touch-action: none;
       user-select: none;
       -webkit-user-select: none;
-      transition: transform .22s ease, opacity .22s ease;
+      scroll-snap-align: start;
+      transition: transform .22s ease, opacity .22s ease, filter .22s ease;
     }
-    .sleeve-button:hover { transform: translateY(-5px) rotate(-1deg); }
+    .sleeve-button:hover {
+      transform: translateY(-7px);
+      filter: brightness(1.08);
+    }
     .sleeve-button:active { cursor: grabbing; }
     .sleeve-button.dragging { opacity: .35; }
+    .sleeve-button[aria-pressed="true"] {
+      transform: translateY(-5px);
+    }
+    .sleeve-button[aria-pressed="true"] .sleeve-art {
+      outline: 2px solid #d4b58a;
+      outline-offset: 4px;
+      box-shadow: 0 12px 24px rgba(0,0,0,.38);
+    }
+
+    .sleeve-art {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      box-shadow: 0 10px 22px rgba(0,0,0,.28);
+      transition: outline .15s ease, box-shadow .2s ease;
+    }
+
+    .sleeve-name {
+      display: block;
+      margin-top: 12px;
+      color: #51483e;
+      font: 13px/1.4 var(--serif);
+    }
+
+    .sleeve-meta {
+      display: block;
+      margin-top: 5px;
+      color: rgba(98,87,74,.68);
+      font: 8px var(--sans);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .collection-note {
+      margin: 0;
+      color: rgba(98,87,74,.72);
+      font-size: 11px;
+      font-style: italic;
+      line-height: 1.6;
+      text-align: right;
+    }
+
     .vinyl-drag-preview {
       position: fixed;
       z-index: 1000;
@@ -561,43 +694,87 @@
       transform: translate(-50%, -50%) rotate(0deg) scale(.92);
       box-shadow: 0 8px 18px rgba(0,0,0,.3), 0 0 0 2px rgba(230,198,145,.55);
     }
-    .sleeve-button[aria-pressed="true"] .sleeve-art { outline: 2px solid var(--gold); outline-offset: 4px; }
 
-    .sleeve-art {
-      display: block;
-      width: 100%;
-      aspect-ratio: 1;
-      object-fit: cover;
-      box-shadow: 0 10px 22px rgba(58,43,29,.2);
-      transition: outline .15s ease;
+    .drop-active .turntable {
+      box-shadow: 0 0 0 3px rgba(170,137,96,.55), 0 28px 45px rgba(35,27,20,.24);
     }
 
-    .sleeve-name {
-      display: block;
-      margin-top: 13px;
-      font: 14px/1.45 var(--serif);
-    }
 
-    .sleeve-meta {
-      display: block;
-      margin-top: 5px;
-      color: var(--muted);
-      font: 8px var(--sans);
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
+    /* THANK-YOU MODAL */
+    .success-overlay[hidden] { display: none; }
+    .success-overlay {
+      position: fixed;
+      z-index: 100;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: rgba(30, 24, 19, .62);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      animation: overlay-arrive .25s ease both;
     }
-
-    .collection-note {
-      max-width: 170px;
-      margin: 8px 0 0;
-      color: var(--faint);
-      font-size: 12px;
-      font-style: italic;
-      line-height: 1.7;
+    .success-modal {
+      position: relative;
+      width: min(100%, 470px);
+      padding: 48px 38px 38px;
+      border: 1px solid rgba(170,137,96,.5);
+      background: var(--paper-light);
+      box-shadow: 0 28px 90px rgba(0,0,0,.3);
       text-align: center;
+      animation: modal-arrive .4s cubic-bezier(.2,.75,.25,1) both;
     }
-
-    .drop-active .turntable { box-shadow: 0 0 0 3px rgba(170,137,96,.55), 0 28px 45px rgba(35,27,20,.24); }
+    .success-close {
+      position: absolute;
+      top: 12px;
+      right: 15px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: 28px/1 var(--sans);
+      cursor: pointer;
+    }
+    .success-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      margin: 0 auto 18px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      color: var(--gold);
+      font: 20px var(--sans);
+    }
+    .success-modal h2 {
+      margin: 13px 0 10px;
+      font-size: clamp(25px, 5vw, 32px);
+      font-weight: normal;
+      letter-spacing: -.7px;
+      line-height: 1.2;
+    }
+    .success-modal p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      font-style: italic;
+      line-height: 1.8;
+    }
+    .success-divider {
+      width: 34px;
+      height: 1px;
+      margin: 25px auto 17px;
+      background: var(--gold);
+    }
+    .success-footnote {
+      color: var(--faint);
+      font: 8px var(--sans);
+      letter-spacing: 2px;
+    }
+    @keyframes overlay-arrive { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes modal-arrive {
+      from { opacity: 0; transform: translateY(12px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
 
     /* TRACK INFORMATION + DOWNLOAD */
     .track-details {
@@ -669,6 +846,188 @@
     }
     .download-button:hover { color: var(--paper-light); background: var(--ink); }
 
+    .download-panel {
+      margin-top: 24px;
+      padding: 22px 24px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.2);
+    }
+
+    .payment-success {
+      margin: 0 0 22px;
+      padding: 23px 18px 21px;
+      border: 1px solid rgba(170,137,96,.42);
+      background: rgba(247,241,231,.72);
+      text-align: center;
+      animation: success-arrive .45s ease both;
+    }
+
+    .payment-success[hidden] { display: none; }
+
+    .payment-success-mark {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      margin: 0 auto 12px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      color: var(--gold);
+      font: 16px var(--sans);
+    }
+
+    .payment-success h2 {
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(20px, 3vw, 25px);
+      font-weight: normal;
+      letter-spacing: -.35px;
+    }
+
+    .payment-success p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      font-style: italic;
+      line-height: 1.7;
+    }
+
+    @keyframes success-arrive {
+      from { opacity: 0; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .download-panel .download-row {
+      padding: 0 0 20px;
+    }
+
+    .download-note strong {
+      color: var(--ink);
+      font-size: 17px;
+      font-weight: normal;
+    }
+
+    .purchase-intro {
+      padding: 18px 0 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .purchase-intro p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      font-style: italic;
+      line-height: 1.8;
+    }
+
+    .purchase-options {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .purchase-option {
+      display: flex;
+      min-height: 116px;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 15px 13px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.22);
+      cursor: pointer;
+      transition: border-color .2s ease, background .2s ease;
+    }
+
+    .purchase-option:has(input:checked) {
+      border-color: var(--gold);
+      background: rgba(170,137,96,.09);
+    }
+
+    .purchase-option input {
+      flex: 0 0 auto;
+      margin: 3px 0 0;
+      accent-color: var(--gold);
+    }
+
+    .purchase-option-copy {
+      display: grid;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .purchase-option-heading {
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .purchase-option-description {
+      color: var(--muted);
+      font-size: 11px;
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    .purchase-price {
+      margin-left: auto;
+      color: var(--ink);
+      font: 11px var(--sans);
+      white-space: nowrap;
+    }
+
+    .support-controls {
+      display: grid;
+      grid-template-columns: minmax(180px, 260px) minmax(190px, 1fr);
+      align-items: end;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .support-amount-wrap {
+      display: grid;
+      gap: 9px;
+    }
+
+    .support-amount-wrap[hidden] { display: none; }
+
+    .support-controls label {
+      color: var(--muted);
+      font: 9px var(--sans);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .amount-entry {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 43px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.35);
+      color: var(--muted);
+      font: 12px var(--sans);
+    }
+
+    .amount-entry input {
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      color: var(--ink);
+      background: transparent;
+      font: 14px var(--sans);
+    }
+
+    .support-button {
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .support-button:disabled {
+      opacity: .55;
+      cursor: wait;
+    }
+
     .status {
       min-height: 16px;
       margin: 12px 4px 0;
@@ -714,17 +1073,28 @@
     }
 
     @media (max-width: 430px) {
-      .nav { padding: 17px 19px; }
-      .logo { font-size: 24px; }
-      .nav-links { gap: 18px; font-size: 9px; letter-spacing: 1.5px; }
+      .site-nav { padding: 14px 5%; }
+      .logo { font-size: 25px; }
+      .nav-links { gap: 15px; }
+      .nav-links a { font-size: 8px; letter-spacing: 1px; }
       .intro { padding: 52px 20px 28px; }
       .intro h1 { letter-spacing: -1.5px; }
       .desk { padding: 16px 10px 22px; }
+      .collection { padding: 17px 14px 18px; }
+      .collection-caption { display: none; }
+      .collection-note { text-align: left; }
       .turntable { border-radius: 18px; }
       .tonearm-base { border-width: 3px; }
+      .skip-controls { right: 8%; bottom: 8%; gap: 9px; }
+      .skip-button { width: 30px; }
       .track-details h2 { font-size: 25px; }
       .download-row { align-items: flex-start; flex-direction: column; gap: 12px; }
       .download-button { width: 100%; }
+      .download-panel { padding: 18px 15px; }
+      .purchase-options { grid-template-columns: 1fr; }
+      .purchase-option { min-height: 0; }
+      .support-controls { grid-template-columns: 1fr; }
+      .support-box { grid-template-columns: 1fr; gap: 17px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -738,13 +1108,26 @@
 </head>
 
 <body>
+  <div class="success-overlay" id="paymentSuccess" hidden>
+    <section class="success-modal" role="dialog" aria-modal="true" aria-labelledby="successTitle" aria-describedby="successMessage">
+      <button class="success-close" id="closeSuccess" type="button" aria-label="Close thank-you message">×</button>
+      <div class="success-mark" aria-hidden="true">✳</div>
+      <div class="eyebrow">A little note from chi.</div>
+      <h2 id="successTitle">Thank you for supporting chi.</h2>
+      <p id="successMessage">Your support means a lot. Your download is on its way — I hope it stays with you.</p>
+      <div class="success-divider"></div>
+      <span class="success-footnote">THANK YOU FOR LISTENING.</span>
+    </section>
+  </div>
+
   <div class="page">
-    <nav class="nav" aria-label="Main navigation">
-      <a class="logo" href="index.html">Chi.</a>
-      <div class="nav-links">
-        <a href="index.html">Home</a>
-        <a class="active" href="store.html" aria-current="page">Music</a>
-      </div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html" class="logo" aria-label="chi. home">chi.</a>
+      <ul class="nav-links">
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="music-room.html" aria-current="page">MUSIC</a></li>
+        <li><a href="about.html">ABOUT</a></li>
+      </ul>
     </nav>
 
     <header class="intro">
@@ -756,7 +1139,7 @@
 
     <main class="listening-room">
       <div class="desk-label">
-        <span>Chi. — Record collection</span>
+        <span>chi. — Record collection</span>
         <span>001 / 001</span>
       </div>
 
@@ -784,6 +1167,7 @@
                 <circle class="progress-hit-area" cx="50" cy="50" r="48"></circle>
                 <circle class="progress-track" cx="50" cy="50" r="48"></circle>
                 <circle class="progress-value" id="progressRing" cx="50" cy="50" r="48" pathLength="100"></circle>
+                <circle class="progress-head" id="progressHead" cx="98" cy="50" r="1.4"></circle>
               </svg>
             </div>
 
@@ -793,6 +1177,7 @@
             <button class="deck-button main-play" id="playButton" type="button" aria-label="Place a record first" aria-pressed="false" disabled>
               <span id="playIcon" aria-hidden="true">▶</span>
             </button>
+            <button class="deck-button loop-button" id="loopButton" type="button" aria-label="Loop off" aria-pressed="false" title="Loop off">↻</button>
 
             <div class="volume-control" id="volumeKnob" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80"></div>
 
@@ -806,27 +1191,44 @@
           <p class="turntable-hint">The turntable is waiting. Drag a record from the shelf to place it on the platter.</p>
         </div>
 
-        <aside class="collection" aria-label="Record collection">
-          <h2 class="collection-title">On the shelf</h2>
-          <button
-            class="sleeve-button"
-            id="recordSleeve"
-            type="button"
-            draggable="false"
-            aria-pressed="false"
-            aria-label="Place Obsessed to be someone you love on the turntable"
-          >
-            <img
-              class="sleeve-art"
-              src="images/Obsessed to be someone you love.jpg"
-              alt=""
+        <section class="collection" aria-label="Record collection">
+          <div class="collection-heading">
+            <h2 class="collection-title">The collection</h2>
+            <p class="collection-caption">A few sounds to spend some time with.</p>
+          </div>
+          <div class="shelf-track" aria-label="Records on the shelf">
+            <button
+              class="sleeve-button"
+              id="recordSleeve"
+              type="button"
               draggable="false"
+              aria-pressed="false"
+              aria-label="Place Obsessed to be someone you love on the turntable"
             >
-            <span class="sleeve-name">Obsessed to be someone you love</span>
-            <span class="sleeve-meta">Chi. · Single</span>
-          </button>
+              <img
+                class="sleeve-art"
+                src="images/Obsessed to be someone you love.jpg"
+                alt=""
+                draggable="false"
+              >
+              <span class="sleeve-name">Obsessed to be someone you love</span>
+              <span class="sleeve-meta">chi. · Single</span>
+            </button>
+            <button
+              class="sleeve-button"
+              id="emiliaSleeve"
+              type="button"
+              draggable="false"
+              aria-pressed="false"
+              aria-label="Place Emilia on the turntable"
+            >
+              <img class="sleeve-art" src="images/Emilia.jpg" alt="" draggable="false">
+              <span class="sleeve-name">Emilia</span>
+              <span class="sleeve-meta">chi. · Single</span>
+            </button>
+          </div>
           <p class="collection-note">A small collection, growing one song at a time.</p>
-        </aside>
+        </section>
       </section>
 
       <section class="track-details" aria-labelledby="trackTitle">
@@ -838,16 +1240,62 @@
         <div class="track-duration" id="trackDuration">SINGLE · DIGITAL</div>
       </section>
 
-      <div class="download-row">
-        <div class="download-note">A little piece of me, available for you to take home.<br>Free download · Optional support coming soon.</div>
-        <a
-          class="download-button"
-          href="https://chi-music-store.hominhchi365.workers.dev/api/download/obsessed-to-be-someone-you-love"
-        >
-          <span>Download the song</span>
-          <span aria-hidden="true">↓</span>
-        </a>
-      </div>
+      <section class="download-panel" aria-labelledby="take-home-title">
+        <div class="download-row">
+          <div class="download-note">
+            <strong id="take-home-title">Take the song home.</strong><br>
+            Choose a download option below to support the music.
+          </div>
+        </div>
+
+        <div class="purchase-intro">
+          <div class="track-kicker">CHOOSE YOUR EDITION</div>
+          <p>Every purchase helps me keep making music. Thank you for being here.</p>
+        </div>
+
+        <div class="purchase-options" role="radiogroup" aria-label="Choose a download option">
+          <label class="purchase-option">
+            <input type="radio" name="purchaseTier" value="song" checked>
+            <span class="purchase-option-copy">
+              <span class="purchase-option-heading">Just the song</span>
+              <span class="purchase-option-description">The MP3, ready to keep.</span>
+            </span>
+            <span class="purchase-price">NZ$3</span>
+          </label>
+
+          <label class="purchase-option">
+            <input type="radio" name="purchaseTier" value="package">
+            <span class="purchase-option-copy">
+              <span class="purchase-option-heading">Complete package</span>
+              <span class="purchase-option-description">MP3, lyrics, a personal note, and high-resolution artwork.</span>
+            </span>
+            <span class="purchase-price">NZ$5</span>
+          </label>
+
+          <label class="purchase-option">
+            <input type="radio" name="purchaseTier" value="support">
+            <span class="purchase-option-copy">
+              <span class="purchase-option-heading">Support chi.</span>
+              <span class="purchase-option-description">The complete package, with an amount of your choice (NZ$5 minimum).</span>
+            </span>
+            <span class="purchase-price">NZ$5+</span>
+          </label>
+        </div>
+
+        <div class="support-controls">
+          <div class="support-amount-wrap" id="supportAmountWrap" hidden>
+            <label for="supportAmount">Your amount (NZD)</label>
+            <div class="amount-entry">
+              <span>NZ$</span>
+              <input id="supportAmount" type="number" min="5" max="1000" step="0.50" value="5.00" inputmode="decimal">
+            </div>
+          </div>
+          <button class="download-button support-button" id="supportButton" type="button">
+            Continue to checkout <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
       <p class="status" id="playerStatus" role="status" aria-live="polite">Ready when you are.</p>
 
       <audio class="audio-hidden" id="musicAudio" preload="metadata" aria-label="Obsessed to be someone you love">
@@ -857,7 +1305,7 @@
     </main>
 
     <footer class="footer">
-      <a href="index.html">Chi.</a>
+      <a href="index.html">chi.</a>
       &nbsp; · &nbsp;
       MUSIC, MEMORIES, AND EVERYTHING IN BETWEEN.
     </footer>
@@ -868,8 +1316,10 @@
       const audio = document.getElementById('musicAudio');
       const playButton = document.getElementById('playButton');
       const playIcon = document.getElementById('playIcon');
+      const loopButton = document.getElementById('loopButton');
       const recordDisc = document.getElementById('recordDisc');
       const progressRing = document.getElementById('progressRing');
+      const progressHead = document.getElementById('progressHead');
       const progressRingSvg = document.querySelector('.progress-ring');
       const tonearm = document.getElementById('tonearm');
       const powerLight = document.getElementById('powerLight');
@@ -879,8 +1329,128 @@
       const desk = document.getElementById('recordDesk');
       const turntable = document.getElementById('turntable');
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const supportAmount = document.getElementById('supportAmount');
+      const supportAmountWrap = document.getElementById('supportAmountWrap');
+      const supportButton = document.getElementById('supportButton');
+      const purchaseTierInputs = document.querySelectorAll('input[name="purchaseTier"]');
+      let selectedTier = 'song';
+      const paymentSuccess = document.getElementById('paymentSuccess');
+      const closeSuccess = document.getElementById('closeSuccess');
+      const workerUrl = 'https://chi-music-store-test.hominhchi365.workers.dev';
+      let productId = 'obsessed-to-be-someone-you-love';
+      const emiliaSleeve = document.getElementById('emiliaSleeve');
+      const recordArtwork = document.getElementById('recordArtwork');
+      const trackTitle = document.getElementById('trackTitle');
+      const trackDescription = document.querySelector('.track-description');
+      const trackKicker = document.querySelector('.track-details .track-kicker');
+      let activeSleeve = sleeve;
 
       audio.volume = 0.8;
+
+      // Return from Stripe: verify the paid session with the Worker, then download.
+      const query = new URLSearchParams(window.location.search);
+      const paymentStatus = query.get('payment');
+      const checkoutSessionId = query.get('session_id');
+      const returnedProductId = query.get('product_id');
+      const returnedTier = query.get('tier');
+      if (['song', 'package', 'support'].includes(returnedTier)) selectedTier = returnedTier;
+      if (returnedProductId === 'emilia' || returnedProductId === 'obsessed-to-be-someone-you-love') {
+        productId = returnedProductId;
+      }
+
+      if (paymentStatus === 'success' && checkoutSessionId) {
+        status.textContent = 'Thank you — verifying your payment…';
+        supportButton.disabled = true;
+
+        fetch(`${workerUrl}/api/paid-download/${productId}?session_id=${encodeURIComponent(checkoutSessionId)}`)
+          .then(async (response) => {
+            if (!response.ok) {
+              const message = await response.text();
+              throw new Error(message || 'Payment verification failed.');
+            }
+            const songBlob = await response.blob();
+            const downloadUrl = URL.createObjectURL(songBlob);
+            const link = document.createElement('a');
+            link.href = downloadUrl;
+            const baseName = productId === 'emilia' ? 'Emilia' : 'Obsessed-to-be-someone-you-love';
+            link.download = (selectedTier === 'song') ? `${baseName}.mp3` : `${baseName}-complete-package.zip`;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 60000);
+            paymentSuccess.hidden = false;
+            document.body.style.overflow = 'hidden';
+            closeSuccess.focus();
+            status.textContent = selectedTier === 'song'
+              ? 'Your payment is confirmed. The song is downloading now.'
+              : 'Your payment is confirmed. The complete package is downloading now.';
+          })
+          .catch((error) => {
+            console.error('Paid download verification failed:', error);
+            paymentSuccess.hidden = true;
+            status.textContent = 'We received your return from checkout, but could not verify the download. Please keep your Stripe receipt and contact chi. so this can be sorted out.';
+          })
+          .finally(() => {
+            supportButton.disabled = false;
+            window.history.replaceState({}, document.title, window.location.pathname);
+          });
+      } else if (paymentStatus === 'cancelled') {
+        status.textContent = 'Checkout cancelled. Your song is still here whenever you want it.';
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+
+      function closeThankYou() {
+        paymentSuccess.hidden = true;
+        document.body.style.overflow = '';
+      }
+
+      closeSuccess.addEventListener('click', closeThankYou);
+      paymentSuccess.addEventListener('click', (event) => {
+        if (event.target === paymentSuccess) closeThankYou();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !paymentSuccess.hidden) closeThankYou();
+      });
+
+      purchaseTierInputs.forEach((input) => {
+        input.addEventListener('change', () => {
+          selectedTier = input.value;
+          supportAmountWrap.hidden = selectedTier !== 'support';
+        });
+      });
+
+      supportButton.addEventListener('click', async () => {
+        const amount = selectedTier === 'song' ? 3 : selectedTier === 'package' ? 5 : Number(supportAmount.value);
+
+        if (selectedTier === 'support' && (!Number.isFinite(amount) || amount < 5 || amount > 1000)) {
+          status.textContent = 'Please enter an amount between NZ$5 and NZ$1,000.';
+          supportAmount.focus();
+          return;
+        }
+
+        supportButton.disabled = true;
+        status.textContent = 'Preparing your secure checkout…';
+
+        try {
+          const response = await fetch(`${workerUrl}/api/checkout`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ productId, tier: selectedTier, amount })
+          });
+
+          const result = await response.json();
+
+          if (!response.ok || !result.url) {
+            throw new Error(result.error || 'Checkout could not be started.');
+          }
+
+          window.location.assign(result.url);
+        } catch (error) {
+          console.error('Checkout creation failed:', error);
+          status.textContent = error.message || 'Checkout could not be started. Please try again.';
+          supportButton.disabled = false;
+        }
+      });
 
       let draggingVolume = false;
       let recordLoaded = false;
@@ -949,7 +1519,9 @@
         progressRingSvg.classList.add('loaded');
         playButton.disabled = false;
         playButton.setAttribute('aria-label', 'Play song');
-        sleeve.setAttribute('aria-pressed', 'true');
+        activeSleeve.setAttribute('aria-pressed', 'true');
+        sleeve.setAttribute('aria-pressed', String(activeSleeve === sleeve));
+        emiliaSleeve.setAttribute('aria-pressed', String(activeSleeve === emiliaSleeve));
         status.textContent = 'Record placed. Press play when you are ready.';
       }
 
@@ -970,6 +1542,12 @@
 
         const progress = Math.min(1, audio.currentTime / audio.duration);
         progressRing.style.strokeDashoffset = String(100 - progress * 100);
+
+        // Keep the simple circular endpoint aligned with the progress arc.
+        const angle = progress * Math.PI * 2;
+        const radius = 48;
+        progressHead.setAttribute('cx', String(50 + radius * Math.cos(angle)));
+        progressHead.setAttribute('cy', String(50 + radius * Math.sin(angle)));
       }
 
       function setPlaying(playing) {
@@ -1005,17 +1583,72 @@
 
       playButton.addEventListener('click', togglePlayback);
 
-      // Clicking the sleeve places the record without autoplay.
-      sleeve.addEventListener('click', () => {
-        if (suppressSleeveClick) {
-          suppressSleeveClick = false;
-          return;
-        }
-        loadRecord();
+      loopButton.addEventListener('click', () => {
+        audio.loop = !audio.loop;
+        loopButton.setAttribute('aria-pressed', String(audio.loop));
+        loopButton.setAttribute('aria-label', audio.loop ? 'Loop on' : 'Loop off');
+        loopButton.title = audio.loop ? 'Loop on' : 'Loop off';
+        status.textContent = audio.loop ? 'Loop is on. This song will repeat.' : 'Loop is off.';
       });
 
-      // Custom pointer drag: the artwork becomes a floating, tilted picture disc
-      // that follows the pointer instead of showing the browser's default ghost image.
+      // Select a record from the shelf and load its artwork/audio onto the player.
+      function selectTrack(track, selectedSleeve) {
+        const wasPlaying = !audio.paused;
+        audio.pause();
+        audio.currentTime = 0;
+        activeSleeve = selectedSleeve;
+        productId = track.productId;
+        audio.src = track.audio;
+        audio.load();
+        recordArtwork.src = track.artwork;
+        recordArtwork.alt = `Picture disc featuring the artwork for ${track.title}`;
+        audio.setAttribute('aria-label', track.title);
+        trackTitle.textContent = track.title;
+        trackDescription.textContent = track.description;
+        trackKicker.textContent = track.kicker;
+        document.querySelectorAll('.sleeve-button').forEach((item) => {
+          item.setAttribute('aria-pressed', String(item === selectedSleeve));
+        });
+        if (track.checkout) {
+          supportButton.disabled = false;
+          supportButton.textContent = 'Continue to checkout →';
+        } else {
+          supportButton.disabled = true;
+          supportButton.textContent = 'Checkout coming soon';
+        }
+        if (!recordLoaded) loadRecord();
+        else {
+          setPlaying(false);
+          status.textContent = `${track.title} is on the turntable. Press play when you are ready.`;
+        }
+        if (wasPlaying) status.textContent = `${track.title} is ready. Press play to listen.`;
+      }
+
+      const tracks = {
+        first: {
+          title: 'Obsessed to be someone you love',
+          productId: 'obsessed-to-be-someone-you-love',
+          audio: 'music/Obsessed%20to%20be%20someone%20you%20love.mp3',
+          artwork: 'images/Obsessed to be someone you love.jpg',
+          description: 'Some feelings are difficult to put into words. This is one of them.',
+          kicker: '001 — First release',
+          checkout: true
+        },
+        emilia: {
+          title: 'Emilia',
+          productId: 'emilia',
+          audio: 'music/Emilia.mp3',
+          artwork: 'images/Emilia.jpg',
+          description: 'A little something from the chi. collection.',
+          kicker: '002 — New addition',
+          checkout: true
+        }
+      };
+
+      // Custom pointer drag shared by every record sleeve.
+      let draggingSleeveElement = null;
+      let draggingTrack = null;
+
       function moveDragPreview(x, y) {
         if (!dragPreview) return;
 
@@ -1031,6 +1664,19 @@
         desk.classList.toggle('drop-active', overTurntable);
       }
 
+      function cleanupSleeveDrag() {
+        if (draggingSleeveElement) draggingSleeveElement.classList.remove('dragging');
+        draggingSleeveElement = null;
+        draggingTrack = null;
+        draggingSleeve = false;
+        dragPointerId = null;
+        desk.classList.remove('drop-active');
+        if (dragPreview) {
+          dragPreview.remove();
+          dragPreview = null;
+        }
+      }
+
       function finishSleeveDrag(event) {
         if (!draggingSleeve || event.pointerId !== dragPointerId) return;
 
@@ -1038,40 +1684,36 @@
         const droppedOnTurntable =
           event.clientX >= rect.left && event.clientX <= rect.right &&
           event.clientY >= rect.top && event.clientY <= rect.bottom;
+        const moved = sleeveWasMoved;
+        const selectedSleeve = draggingSleeveElement;
+        const selectedTrack = draggingTrack;
 
-        draggingSleeve = false;
-        dragPointerId = null;
-        sleeve.classList.remove('dragging');
-        desk.classList.remove('drop-active');
+        cleanupSleeveDrag();
 
-        if (dragPreview) {
-          dragPreview.remove();
-          dragPreview = null;
+        if (moved && droppedOnTurntable && selectedTrack && selectedSleeve) {
+          selectTrack(selectedTrack, selectedSleeve);
         }
 
-        if (sleeveWasMoved && droppedOnTurntable) {
-          loadRecord();
-        }
-
-        // A simple click still places the record; a real drag suppresses the click.
-        if (sleeveWasMoved) {
+        // A real drag should not trigger the button's click handler afterwards.
+        if (moved) {
           suppressSleeveClick = true;
           window.setTimeout(() => { suppressSleeveClick = false; }, 250);
         }
-
         sleeveWasMoved = false;
       }
 
-      sleeve.addEventListener('pointerdown', (event) => {
+      function startSleeveDrag(event, sleeveElement, track) {
         if (event.button !== undefined && event.button !== 0) return;
 
         draggingSleeve = true;
         sleeveWasMoved = false;
+        draggingSleeveElement = sleeveElement;
+        draggingTrack = track;
         dragPointerId = event.pointerId;
         dragStartX = event.clientX;
         dragStartY = event.clientY;
 
-        const image = sleeve.querySelector('.sleeve-art');
+        const image = sleeveElement.querySelector('.sleeve-art');
         dragPreview = document.createElement('div');
         dragPreview.className = 'vinyl-drag-preview';
         const previewImage = document.createElement('img');
@@ -1080,12 +1722,12 @@
         dragPreview.appendChild(previewImage);
         document.body.appendChild(dragPreview);
 
-        sleeve.classList.add('dragging');
+        sleeveElement.classList.add('dragging');
         moveDragPreview(event.clientX, event.clientY);
-        sleeve.setPointerCapture(event.pointerId);
-      });
+        sleeveElement.setPointerCapture(event.pointerId);
+      }
 
-      sleeve.addEventListener('pointermove', (event) => {
+      function moveSleeveDrag(event) {
         if (!draggingSleeve || event.pointerId !== dragPointerId) return;
 
         const distance = Math.hypot(event.clientX - dragStartX, event.clientY - dragStartY);
@@ -1093,19 +1735,31 @@
           sleeveWasMoved = true;
           moveDragPreview(event.clientX, event.clientY);
         }
-      });
+      }
 
-      sleeve.addEventListener('pointerup', finishSleeveDrag);
-      sleeve.addEventListener('pointercancel', (event) => {
+      function cancelSleeveDrag(event) {
         if (!draggingSleeve || event.pointerId !== dragPointerId) return;
-        draggingSleeve = false;
-        dragPointerId = null;
-        sleeve.classList.remove('dragging');
-        desk.classList.remove('drop-active');
-        if (dragPreview) {
-          dragPreview.remove();
-          dragPreview = null;
-        }
+        cleanupSleeveDrag();
+        sleeveWasMoved = false;
+      }
+
+      const sleeveTracks = [
+        { element: sleeve, track: tracks.first },
+        { element: emiliaSleeve, track: tracks.emilia }
+      ];
+
+      sleeveTracks.forEach(({ element, track }) => {
+        element.addEventListener('click', () => {
+          if (suppressSleeveClick) {
+            suppressSleeveClick = false;
+            return;
+          }
+          selectTrack(track, element);
+        });
+        element.addEventListener('pointerdown', (event) => startSleeveDrag(event, element, track));
+        element.addEventListener('pointermove', moveSleeveDrag);
+        element.addEventListener('pointerup', finishSleeveDrag);
+        element.addEventListener('pointercancel', cancelSleeveDrag);
       });
 
       // Click anywhere on the circular progress track or glowing progress stroke to seek.
