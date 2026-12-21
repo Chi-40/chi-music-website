@@ -1452,6 +1452,18 @@
         }
       });
 
+      // Re-enable checkout when returning from Stripe using browser Back.
+      window.addEventListener('pageshow', () => {
+        const currentQuery = new URLSearchParams(window.location.search);
+        const verifyingPayment =
+          currentQuery.get('payment') === 'success' &&
+          currentQuery.has('session_id');
+
+        if (!verifyingPayment) {
+          supportButton.disabled = false;
+        }
+      });
+
       let draggingVolume = false;
       let recordLoaded = false;
       let draggingSleeve = false;
